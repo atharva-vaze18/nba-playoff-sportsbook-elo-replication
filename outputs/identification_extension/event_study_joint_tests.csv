@@ -1,0 +1,9 @@
+test,coefficients,restrictions,wald_chi2,F_stat,df_num,df_denom,p_value_F,N,clusters
+mechanical_primary: joint pre-trend,event_le_m4;event_m3;event_m2,3,9.813670672963458,3.2712235576544857,3,443,0.02112686639390283,36104,444
+mechanical_primary: joint post-qualification,event_0;event_p1;event_p2;event_ge_p3,4,18.031992365960832,4.507998091490208,4,443,0.0014032110344311878,36104,444
+mechanical_primary: joint playoff-interacted pre-trend,event_le_m4_x_playoff;event_m3_x_playoff;event_m2_x_playoff,3,25.62024152905551,8.54008050968517,3,443,1.5933441547897856e-05,36104,444
+mechanical_primary: joint playoff-interacted post,event_0_x_playoff;event_p1_x_playoff;event_p2_x_playoff;event_ge_p3_x_playoff,4,48.07364410613688,12.01841102653422,4,443,2.7871624060519946e-09,36104,444
+published_map_sensitivity: joint pre-trend,event_le_m4;event_m3;event_m2,3,7.487622768006556,2.4958742560021854,3,443,0.05929436046871728,36104,444
+published_map_sensitivity: joint post-qualification,event_0;event_p1;event_p2;event_ge_p3,4,18.930615752309727,4.732653938077432,4,443,0.0009506585455296365,36104,444
+published_map_sensitivity: joint playoff-interacted pre-trend,event_le_m4_x_playoff;event_m3_x_playoff;event_m2_x_playoff,3,3.4793668623178675,1.1597889541059558,3,443,0.3247158898341559,36104,444
+published_map_sensitivity: joint playoff-interacted post,event_0_x_playoff;event_p1_x_playoff;event_p2_x_playoff;event_ge_p3_x_playoff,4,48.935656927431346,12.233914231857836,4,443,1.9191251762679197e-09,36104,444

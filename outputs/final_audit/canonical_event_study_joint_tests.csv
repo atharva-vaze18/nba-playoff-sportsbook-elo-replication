@@ -1,0 +1,25 @@
+test,coefficients,restrictions,wald_chi2,F_stat,df_num,df_denom,p_value_F,N,clusters
+all-game pre; omitted=none,event_le_m4;event_m3;event_m2,3,7.487622768006556,2.4958742560021854,3,443,0.05929436046871728,36104,444
+all-game post; omitted=none,event_0;event_p1;event_p2;event_ge_p3,4,18.930615752309727,4.732653938077432,4,443,0.0009506585455296365,36104,444
+playoff-interacted pre; omitted=none,event_le_m4_x_playoff;event_m3_x_playoff;event_m2_x_playoff,3,3.4793668623178675,1.1597889541059558,3,443,0.3247158898341559,36104,444
+playoff-interacted post; omitted=none,event_0_x_playoff;event_p1_x_playoff;event_p2_x_playoff;event_ge_p3_x_playoff,4,48.935656927431346,12.233914231857836,4,443,1.9191251762679197e-09,36104,444
+all-game pre; omitted=CLE,event_le_m4;event_m3;event_m2,3,6.3426376193414615,2.114212539780487,3,428,0.09774517869259959,34861,429
+all-game post; omitted=CLE,event_0;event_p1;event_p2;event_ge_p3,4,16.217647981195668,4.054411995298917,4,428,0.0030801845063688055,34861,429
+playoff-interacted pre; omitted=CLE,event_le_m4_x_playoff;event_m3_x_playoff;event_m2_x_playoff,3,6.843554085529422,2.281184695176474,3,428,0.07864588088313786,34861,429
+playoff-interacted post; omitted=CLE,event_0_x_playoff;event_p1_x_playoff;event_p2_x_playoff;event_ge_p3_x_playoff,4,94.13408937257095,23.53352234314274,4,428,1.3215998258360697e-17,34861,429
+all-game pre; omitted=GSW,event_le_m4;event_m3;event_m2,3,6.42067565181008,2.1402252172700265,3,428,0.09449961741693803,34825,429
+all-game post; omitted=GSW,event_0;event_p1;event_p2;event_ge_p3,4,16.144607951212752,4.036151987803188,4,428,0.003178229066350229,34825,429
+playoff-interacted pre; omitted=GSW,event_le_m4_x_playoff;event_m3_x_playoff;event_m2_x_playoff,3,6.090077268218714,2.0300257560729045,3,428,0.10900261556998002,34825,429
+playoff-interacted post; omitted=GSW,event_0_x_playoff;event_p1_x_playoff;event_p2_x_playoff;event_ge_p3_x_playoff,4,53.65964405657932,13.41491101414483,4,428,2.61647674732209e-10,34825,429
+all-game pre; omitted=LAL,event_le_m4;event_m3;event_m2,3,12.066718762718565,4.022239587572855,3,428,0.007685047808208822,34873,429
+all-game post; omitted=LAL,event_0;event_p1;event_p2;event_ge_p3,4,24.13791280944951,6.0344782023623775,4,428,9.891734120120112e-05,34873,429
+playoff-interacted pre; omitted=LAL,event_le_m4_x_playoff;event_m3_x_playoff;event_m2_x_playoff,3,3.503112198994355,1.1677040663314517,3,428,0.32168117435927396,34873,429
+playoff-interacted post; omitted=LAL,event_0_x_playoff;event_p1_x_playoff;event_p2_x_playoff;event_ge_p3_x_playoff,4,40.71813694328716,10.17953423582179,4,428,7.012851032310664e-08,34873,429
+all-game pre; omitted=MIA,event_le_m4;event_m3;event_m2,3,10.083351091137267,3.361117030379089,3,428,0.018753940297046957,34804,429
+all-game post; omitted=MIA,event_0;event_p1;event_p2;event_ge_p3,4,10.635764107809623,2.6589410269524056,4,428,0.032383093065057364,34804,429
+playoff-interacted pre; omitted=MIA,event_le_m4_x_playoff;event_m3_x_playoff;event_m2_x_playoff,3,10.476996399064385,3.4923321330214616,3,428,0.01572054314965621,34804,429
+playoff-interacted post; omitted=MIA,event_0_x_playoff;event_p1_x_playoff;event_p2_x_playoff;event_ge_p3_x_playoff,4,38.71137301125911,9.677843252814778,4,428,1.6811983544771479e-07,34804,429
+all-game pre; omitted=SAS,event_le_m4;event_m3;event_m2,3,7.695620477427821,2.5652068258092737,3,428,0.05416165821445322,34836,429
+all-game post; omitted=SAS,event_0;event_p1;event_p2;event_ge_p3,4,21.410842929069332,5.352710732267333,4,428,0.0003253021970867354,34836,429
+playoff-interacted pre; omitted=SAS,event_le_m4_x_playoff;event_m3_x_playoff;event_m2_x_playoff,3,3.3822896948268633,1.127429898275621,3,428,0.337621172039355,34836,429
+playoff-interacted post; omitted=SAS,event_0_x_playoff;event_p1_x_playoff;event_p2_x_playoff;event_ge_p3_x_playoff,4,50.12085945226981,12.530214863067453,4,428,1.1960116378618564e-09,34836,429

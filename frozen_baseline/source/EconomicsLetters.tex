@@ -1,0 +1,350 @@
+\documentclass[11pt, letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\usepackage{setspace}
+
+\setstretch{1.08}
+\setlength{\parindent}{0.35in}
+\captionsetup[table]{position=top, skip=4pt, font=small, labelfont=bf}
+
+\title{\bfseries\large Dynasty status and sportsbook--Elo disagreement in NBA playoff betting markets}
+\author{Atharva Vaze\thanks{Naperville, Illinois, USA. Email:
+vaze.atharva18@gmail.com. ORCID: 0009-0000-3465-7578. Data and replication
+code accompany this submission.}}
+\date{2026-06-26}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Using NBA playoff moneylines from 2008--2023, I compare no-vig
+sportsbook probabilities with pre-game Elo forecasts. Dynasty status is
+associated with an 8.6-point all-playoff sportsbook--Elo gap after Elo, home,
+round, and season controls. An all-games interaction supports postseason
+concentration, while the dynasty-by-Elo-underdog interaction is not
+significant. Sportsbook probabilities have lower forecast loss than Elo. The
+evidence is forecast disagreement, not proven sportsbook error or
+profitability.
+\medskip
+
+\noindent \textbf{JEL:} G14, G41, Z23. \quad
+\textbf{Keywords:} sportsbook prices; forecast disagreement; dynasty status;
+NBA; sports betting.
+\end{abstract}
+
+\section{Introduction}
+
+Sportsbook prices can be compared with public forecasting models game by game.
+This paper asks whether predetermined NBA dynasty status is associated with a
+systematic level difference between closing sportsbook probabilities and
+pre-game Elo probabilities in playoff games. Dynasty status is measured before
+each season from championships and Finals appearances already completed. It is
+therefore not updated using information from the games being priced.
+
+The evidence supports a narrow claim. In playoff games, dynasty teams receive
+higher no-vig sportsbook probabilities relative to Elo than non-dynasty teams
+do. The adjusted all-playoff coefficient is 8.65 percentage points. The pattern
+is concentrated in playoff settings in an all-games interaction model, but it
+is not statistically unique to Elo underdogs. Moreover, sportsbook
+probabilities have lower Brier score and log loss than Elo probabilities in the
+playoff sample. The result is therefore structured sportsbook--Elo
+disagreement, not evidence of a profitable rule or of inferior sportsbook
+forecasts.
+
+This setting relates to work showing that sentiment, identity, and bettor
+preferences may be reflected in sports betting prices (Levitt, 2004; Paul and
+Weinbach, 2005; Franck et al., 2011; Feddersen et al., 2017, 2018, 2020) and
+to broader evidence on favorite-longshot patterns (Snowberg and Wolfers, 2010).
+The contribution here is diagnostic. The paper rebuilds implied probabilities
+from both sides of closing NBA moneylines, removes the paired overround, tests
+whether the level gap is specific to underdogs, and reports direct forecast
+loss comparisons. Reputation-based demand is one possible interpretation, but
+the data do not directly identify bettor composition or beliefs.
+
+\section{Data and estimands}
+
+The 2008--2020 moneyline observations come from Brodkey's NBA betting archive,
+which is described as sourced from SportsBookReviewsOnline odds archives
+(Brodkey, n.d.; SportsBookReviewsOnline, n.d.). The 2021--2023 extension uses
+additional SBR archive rows matched to NBA Elo data by date, teams, and scores.
+Pre-game Elo probabilities come from Neil Paine's NBA Elo file, following the
+FiveThirtyEight Elo framework (Paine, n.d.; Silver and Fischer-Baum, 2015).
+The available files provide paired closing moneylines for both teams in the
+same game record or matched team-row pair. They do not verify one constant
+bookmaker, timestamp, or collection method across the full period. Seven
+manually paired 2023 Golden State playoff games are excluded from the baseline
+and used as robustness output.
+
+American moneylines are converted to raw implied probabilities as
+\[
+p^{raw}(ML)=
+\begin{cases}
+100/(ML+100), & ML>0,\\
+|ML|/(|ML|+100), & ML<0.
+\end{cases}
+\]
+For team \(i\) against opponent \(j\), the no-vig sportsbook probability is
+\[
+p^{book}_i = p^{raw}_i/(p^{raw}_i+p^{raw}_j).
+\]
+The dependent variable is \(100\times(p^{book}_i-p^{Elo}_i)\), in percentage
+points. The primary sample contains all automated playoff team-game
+observations, both Elo underdogs and Elo favorites.
+
+The headline specification is
+\[
+Gap_i=\alpha+\beta Dynasty_i+f(p^{Elo}_i)+\gamma Home_i+
+\delta_{round}+\lambda_{season}+\epsilon_i.
+\]
+I estimate \(f(\cdot)\) as both a quadratic and as Elo-probability bins.
+Standard errors in playoff models are clustered by playoff series, and
+wild-bootstrap p-values are reported.
+
+\section{Results}
+
+\subsection{Sample balance}
+
+Table 1 describes the all-playoff sample. Dynasty teams are
+somewhat stronger by Elo and more often sportsbook favorites. These differences
+motivate the adjusted specifications in Table 2.
+
+\noindent\textbf{Table 1. Sample composition and covariate balance}
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Covariate & Dyn. & Non-dyn. & Diff. & SMD \\
+\midrule
+Observ. & 213 & 2,039 & --- & --- \\
+Elo prob. & 0.529 & 0.497 & 0.032 & 0.18 \\
+Home share & 0.516 & 0.498 & 0.018 & 0.04 \\
+Book favorite & 0.676 & 0.478 & 0.198 & 0.41 \\
+Raw overround & 0.038 & 0.037 & 0.000 & 0.10 \\
+Rest days & 2.74 & 2.69 & 0.05 & 0.04 \\
+Series score & 0.277 & -0.029 & 0.306 & 0.25 \\
+First round & 0.117 & 0.200 & -0.082 & -0.23 \\
+Semifinals & 0.103 & 0.094 & 0.009 & 0.03 \\
+Conf. finals & 0.085 & 0.047 & 0.037 & 0.15 \\
+Finals share & 0.066 & 0.021 & 0.045 & 0.22 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\emph{SMD is the standardized mean difference. The sample is
+the automated all-playoff team-game sample. Seed difference is unavailable in
+the source files.}
+
+\subsection{Primary all-playoff estimates}
+
+Table 2 reports the primary estimand. The unadjusted
+all-playoff dynasty-minus-non-dynasty gap is 8.12 points. The headline
+quadratic-Elo specification estimates an 8.65-point dynasty coefficient
+(SE 1.87, wild-bootstrap p = .001). The Elo-bin specification is nearly identical at
+8.68 points.
+
+\noindent\textbf{Table 2. Dynasty status and the sportsbook--Elo gap in playoff games}
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Spec. & Est. & SE & 95\% CI & \(p\) & Wild & \(N\) \\
+\midrule
+Unadj. & 8.12 & 1.60 & [4.98, 11.26] & \(<.001\) & .001 & 2,252 \\
+Quad. & 8.65 & 1.87 & [4.99, 12.30] & \(<.001\) & .001 & 2,252 \\
+Elo bins & 8.68 & 1.84 & [5.07, 12.29] & \(<.001\) & .001 & 2,252 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\emph{Dependent variable is no-vig sportsbook probability
+minus pre-game Elo probability, in percentage points. Adjusted models include
+home status, playoff-round fixed effects, and season fixed effects. Standard
+errors cluster by playoff series; clusters = 204.}
+
+\subsection{Forecast performance}
+
+Table 3 separates average level differences from
+individual-game forecast loss. Dynasty playoff teams won 58.7 percent of
+games, compared with a mean Elo probability of 52.9 percent and a mean
+sportsbook probability of 60.3 percent. At the same time, sportsbook
+probabilities have lower Brier score and lower log loss than Elo. Thus the
+paper documents sportsbook--Elo disagreement, not Elo forecast dominance.
+
+\noindent\textbf{Table 3. Calibration and forecast loss}
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+\multicolumn{6}{l}{\emph{Panel A. Average probabilities and outcomes}}\\
+\midrule
+Group & Actual & Elo & Book & Elo err. & Book err. \\
+\midrule
+Dynasty & 58.7 & 52.9 & 60.3 & -5.8 & 1.6 \\
+Non-dyn. & 49.1 & 49.7 & 48.9 & 0.6 & -0.2 \\
+All playoff & 50.0 & 50.0 & 50.0 & 0.0 & 0.0 \\
+\midrule
+\multicolumn{6}{l}{\emph{Panel B. Paired forecast loss}}\\
+\midrule
+Group & Loss & Elo & Book & Diff. & Wild \(p\) \\
+\midrule
+Dynasty & Brier & 0.215 & 0.197 & -0.018 & .004 \\
+Dynasty & Log loss & 0.622 & 0.583 & -0.039 & .007 \\
+Non-dyn. & Brier & 0.219 & 0.208 & -0.011 & .001 \\
+Non-dyn. & Log loss & 0.627 & 0.602 & -0.025 & .001 \\
+All playoff & Brier & 0.218 & 0.207 & -0.012 & .001 \\
+All playoff & Log loss & 0.626 & 0.600 & -0.026 & .001 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\emph{Panel A entries are percentages. Loss differences are sportsbook
+minus Elo; negative values favor sportsbook probabilities.}
+
+\newpage
+\subsection{Scope and heterogeneity}
+
+Table 4 shows why the primary estimand is all playoff games. The
+dynasty-related level gap appears among Elo underdogs and Elo favorites. In a
+controlled interaction model, the dynasty-by-Elo-underdog coefficient is 1.22
+points with wild-bootstrap p = .478. The evidence is therefore not statistically
+underdog-specific. In contrast, the all-games dynasty-by-playoff interaction
+is 9.03 points with wild-bootstrap p = .003, supporting postseason concentration.
+
+\noindent\textbf{Table 4. Scope and heterogeneity}
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+\multicolumn{5}{l}{\emph{Panel A. Four playoff cells}}\\
+\midrule
+Cell & \(N\) & Clust. & Gap & 95\% CI \\
+\midrule
+Dyn. underdog & 94 & 34 & 8.34 & [4.64, 12.04] \\
+Non-dyn. underdog & 1,032 & 202 & -0.78 & [-1.61, 0.04] \\
+Dyn. favorite & 119 & 37 & 6.57 & [3.74, 9.40] \\
+Non-dyn. favorite & 1,007 & 199 & -0.75 & [-1.60, 0.09] \\
+\midrule
+\multicolumn{5}{l}{\emph{Panel B. Interaction models}}\\
+\midrule
+Term & Est. & SE & 95\% CI & Wild \(p\) \\
+\midrule
+Dynasty & 8.11 & 1.86 & [4.47, 11.75] & .001 \\
+Elo underdog & -1.93 & 1.52 & [-4.91, 1.05] & .217 \\
+Dynasty \(\times\) underdog & 1.22 & 1.61 & [-1.93, 4.37] & .478 \\
+Dynasty \(\times\) playoff & 9.03 & 2.01 & [5.09, 12.96] & .003 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\emph{Panel B playoff model controls for Elo probability,
+Elo probability squared, home status, playoff round, and season. The all-games
+model controls for Elo probability, Elo probability squared, home status, and
+season, and clusters by team-season. The full all-games interaction row has
+N = 36,104 and 444 team-season clusters.}
+
+\section{Robustness and limitations}
+
+The all-playoff estimate is not sensitive to home-status controls. The
+preferred coefficient is 8.65 points with the home control and 8.90 points
+without it. In the 2021--2023 rows where home status is directly observed, the
+same inference rule used for 2008--2020 classifies 5,448 eligible non-neutral
+team-game rows with 100.0 percent accuracy; two neutral rows are left
+unclassified. Adding the seven manually paired Golden State games changes the
+all-playoff estimate by 0.04 points.
+
+The earlier Elo-underdog result is retained as heterogeneity. Among playoff
+Elo underdogs, the unadjusted dynasty-minus-non-dynasty gap is 9.12 points and
+the adjusted quadratic-Elo estimate is 9.09 points. Restricted team-season
+permutation inference for that subsample gives p = .0001 under the preferred
+season-period-by-Elo-bin restriction. Appendix diagnostics also show positive
+estimates after excluding market favorites, in early and late periods, under
+alternative dynasty definitions, and in leave-one-era and leave-one-series
+checks. The Finals subsample is smaller and imprecise.
+
+Important limits remain. The archived odds files do not prove a constant
+bookmaker or timestamp methodology across 2008--2023. Seed difference is not
+available. The 2008--2020 home indicator is inferred rather than directly
+observed, although the validation supports the rule. The results should be
+read as sportsbook--Elo disagreement associated with dynasty status, not as a
+causal reputation effect or a betting strategy.
+
+\section{Conclusion}
+
+Dynasty status is associated with a positive sportsbook--Elo probability gap
+in NBA playoff games. The adjusted all-playoff coefficient is 8.65 percentage
+points, the all-games interaction supports postseason concentration, and the
+dynasty-by-Elo-underdog interaction is not statistically significant.
+Forecast-loss tests favor sportsbook probabilities over Elo. The strongest
+defensible conclusion is structured forecast disagreement in playoff betting
+markets.
+
+\section*{Disclosure statement}
+
+No potential conflict of interest was reported by the author.
+
+\section*{Funding}
+
+This research received no external funding.
+
+\section*{Data availability}
+
+Data and code are included in the replication package submitted as
+supplementary material. The package contains the archived odds files, the NBA
+Elo file used in the analysis, manual dynasty classifications, code to rebuild
+all tables and memos, generated datasets, and audit outputs. The source files
+originate from public third-party archives and repositories; users should
+follow any terms attached to those original sources when redistributing them.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+
+During the preparation of this work, the author used generative AI tools to
+assist with manuscript drafting, code organization, empirical-audit
+implementation, and consistency checks. After using these tools, the author
+reviewed and edited the content as needed, reran the replication code, checked
+the reported results, and takes full responsibility for the content of the
+publication.
+
+\section*{References}
+\small
+
+Brodkey, D., n.d. \textit{nba\_betting}. GitHub repository. Available at:
+\url{https://github.com/davidbrodkey/nba_betting}.
+
+Feddersen, A., Humphreys, B.R., Soebbing, B.P., 2017. Sentiment bias and asset
+prices: Evidence from sports betting markets and social media. \textit{Economic
+Inquiry} 55, 1119--1129.
+
+Feddersen, A., Humphreys, B.R., Soebbing, B.P., 2018. Sentiment bias in
+National Basketball Association betting. \textit{Journal of Sports Economics}
+19, 455--472.
+
+Feddersen, A., Humphreys, B.R., Soebbing, B.P., 2020. Casual bettors and
+sentiment bias in NBA and NFL betting. \textit{Applied Economics} 52,
+5797--5806.
+
+Franck, E., Verbeek, E., N\"{u}esch, S., 2011. Sentimental preferences and the
+organizational regime of betting markets. \textit{Southern Economic Journal}
+78, 502--518.
+
+Levitt, S.D., 2004. Why are gambling markets organised so differently from
+financial markets? \textit{Economic Journal} 114, 223--246.
+
+Paine, N., n.d. \textit{NBA-elo}. GitHub repository. Available at:
+\url{https://github.com/Neil-Paine-1/NBA-elo}. Exact CSV used in this article
+is archived in the submitted replication package.
+
+Paul, R.J., Weinbach, A.P., 2005. Bettor misperceptions in the NBA: The
+overbetting of large favorites and the hot hand. \textit{Journal of Sports
+Economics} 6, 390--400.
+
+Silver, N., Fischer-Baum, R., 2015. How we calculate NBA Elo ratings.
+\textit{FiveThirtyEight}. Available at:
+\url{https://fivethirtyeight.com/features/how-we-calculate-nba-elo-ratings/}.
+
+Snowberg, E., Wolfers, J., 2010. Explaining the favorite-long shot bias: Is it
+risk-love or misperceptions? \textit{Journal of Political Economy} 118,
+723--746.
+
+SportsBookReviewsOnline, n.d. NBA odds archives. Available at:
+\url{https://www.sportsbookreviewsonline.com/scoresoddsarchives/nba/nbaoddsarchives.htm}.
+
+\end{document}

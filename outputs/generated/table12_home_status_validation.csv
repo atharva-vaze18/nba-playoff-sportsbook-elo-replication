@@ -1,0 +1,14 @@
+metric,value,detail
+direct_home_team_game_rows,5450.0,2021-2023 retained SBR expansion team-game rows with direct away/home status
+eligible_non_neutral_rows,5448.0,Rows where the Elo home-advantage inference algorithm returns True/False
+neutral_or_unclassified_rows,2.0,Rows marked neutral by Elo or otherwise missing inference inputs
+classification_accuracy,1.0,Share of eligible rows where inferred home equals observed home
+sensitivity_actual_home,1.0,Share of observed home-team rows classified as home
+specificity_actual_away,1.0,Share of observed away-team rows classified as away
+misclassified_rows,0.0,Eligible rows where inferred home differs from observed home
+misclassified_share,0.0,Misclassified eligible rows divided by eligible rows
+accuracy_season_2021,1.0,Eligible rows=2000; misclassified=0
+accuracy_season_2022,1.0,Eligible rows=2296; misclassified=0
+accuracy_season_2023,1.0,Eligible rows=1152; misclassified=0
+accuracy_regular_season,1.0,Eligible rows=5184; misclassified=0
+accuracy_playoff,1.0,Eligible rows=264; misclassified=0

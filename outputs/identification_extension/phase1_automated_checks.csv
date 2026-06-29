@@ -1,0 +1,12 @@
+check,passed,detail
+baseline_values_unchanged,True,all recorded baseline fields
+automated_sample_only,True,N=36104
+unique_team_game_rows,True,team-date-opponent key
+prior_season_information_only,True,Y-4 through Y-1
+transition_boundaries,True,12/12
+fe_outputs_finite,True,rows=10
+fe_expected_sample_cluster_counts,True,"N=36104, G=444"
+event_outputs_finite,True,rows=28
+placebo_excludes_post_qualification,True,post rows=0
+placebo_wild_outputs_finite,True,rows=6
+figure_files_nonempty,True,PNG and PDF

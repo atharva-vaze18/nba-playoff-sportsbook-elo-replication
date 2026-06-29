@@ -1,0 +1,2 @@
+source,season_end,raw_rows,intact_paired_games,matched_team_game_rows,matched_games,playoff_team_game_rows,dynasty_playoff_rows,mean_overround,max_abs_ml_difference_vs_brodkey,max_abs_no_vig_probability_difference_vs_brodkey,bookmaker_definition,both_sides_same_file_pair,opening_moneyline_available,closing_moneyline_available,timestamp_available
+Westgate 2018-19 via SportsBookReviewsOnline archive,2019,2624,1312,2624,1312,164,22,0.041948520167051966,0.0,1.1102230246251565e-16,Westgate attribution documented for 2018-19 by Walsh and Joshi (2024),True,False,True,False

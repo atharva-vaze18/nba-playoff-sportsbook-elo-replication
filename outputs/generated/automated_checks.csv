@@ -1,0 +1,7 @@
+check,passed,detail
+no_duplicate_team_game_rows,True,duplicates=0
+probabilities_in_unit_interval,True,"elo_prob,opp_elo_prob,raw_market_prob,opp_raw_market_prob,market_prob,opp_market_prob"
+two_team_no_vig_probabilities_sum_to_one,True,max_abs_error=2.22e-16
+dynasty_boundary_seasons_use_prior_completed_seasons,True,"{(2017, 'GSW'): False, (2018, 'GSW'): True, (2017, 'CLE'): False, (2018, 'CLE'): True, (2012, 'MIA'): False, (2013, 'MIA'): True}"
+pre_game_elo_probability_used,True,"Brodkey uses self_elo_prob; expansion uses elo_prob1/elo_prob2 from the pre-game Elo file, not elo*_post."
+sample_sizes_available_for_manuscript_tables,True,"{""dynasty_playoff_N"": 213, ""comparison_playoff_N"": 2039}"

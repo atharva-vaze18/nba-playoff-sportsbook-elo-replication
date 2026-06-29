@@ -1,0 +1,9 @@
+sample_type,benchmark,coverage,N,unique_games,series_clusters,estimate_pct,SE_pct,ci_low_pct,ci_high_pct,p_value_wild_cluster,change_from_full_pct,selection_note
+full_available,Paine Elo,2009-2023,2252,1126,204,8.646334454489514,1.8661576530670805,4.988665454478037,12.304003454500991,0.001,0.0,All valid games available for this benchmark
+exact_common_sample,Paine Elo,2016-2022,1082,541,99,13.756038553365562,2.843445397603726,8.182885574062258,19.329191532668865,0.001,5.109704098876048,Same 2016-2022 team-game rows for all three benchmarks
+period_only_2016_2022,Paine Elo,2016-2022,1082,541,99,13.756038553365562,2.843445397603726,8.182885574062258,19.329191532668865,0.001,5.109704098876048,All period-valid rows; identical to common sample because match rate is 100%
+full_available,Archived FiveThirtyEight,2016-2022 matched,1082,541,99,13.127458505325803,2.893387047722963,7.456419891788796,18.798497118862812,0.001,0.0,All valid games available for this benchmark
+exact_common_sample,Archived FiveThirtyEight,2016-2022,1082,541,99,13.127458505325803,2.893387047722963,7.456419891788796,18.798497118862812,0.001,0.0,Same 2016-2022 team-game rows for all three benchmarks
+full_available,Prespecified rolling logit,2009-2023,2252,1126,204,4.331431643608829,1.4877823035901094,1.4153783285722144,7.247484958645443,0.008,0.0,All valid games available for this benchmark
+exact_common_sample,Prespecified rolling logit,2016-2022,1082,541,99,8.247608847869806,2.047019598162569,4.235450435471171,12.25976726026844,0.001,3.9161772042609773,Same 2016-2022 team-game rows for all three benchmarks
+period_only_2016_2022,Prespecified rolling logit,2016-2022,1082,541,99,8.247608847869806,2.047019598162569,4.235450435471171,12.25976726026844,0.001,3.9161772042609773,All period-valid rows; identical to common sample because match rate is 100%

@@ -1,0 +1,2 @@
+model,coefficient,estimate_pct,SE_pct,ci_low_pct,ci_high_pct,t_stat,p_value_clustered,N,clusters,controls,cluster
+all_games_dynasty_by_playoff_two_way_team_season,dynasty_x_playoff,9.0276190751393,2.4918637916376007,4.143566043529604,13.911672106748998,3.62283809630162,0.0002913882209753921,36104,team_and_season,"Dynasty, playoff, dynasty x playoff, Elo probability quadratic, home status, season FE",two_way_team_season

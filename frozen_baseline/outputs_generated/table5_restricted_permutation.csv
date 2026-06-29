@@ -1,0 +1,6 @@
+test,unit,stratification_variables,eligible_units,total_units,permutable_strata,observed_stat_pct,permutation_mean_pct,permutation_sd_pct,p_value_randomization,seed,permutations
+unrestricted_team_season,team_season,,214,214,1,9.12132970171806,-0.042174787022754553,2.294370814060058,9.999000099990002e-05,20260626,10000
+restricted_season_period,team_season,season_period,214,214,3,9.12132970171806,-0.14965103831287407,2.1744430195214535,9.999000099990002e-05,20260626,10000
+restricted_period_elo,team_season,"season_period,elo_bin",151,214,6,9.12132970171806,0.15074649591104938,2.3283655593252135,9.999000099990002e-05,20260626,10000
+restricted_period_market_favorite,team_season,"season_period,market_favorite_bin",180,214,6,9.12132970171806,3.755723741002041,2.0407917905095925,0.0017998200179982,20260626,10000
+restricted_elo_market_favorite,team_season,"elo_bin,market_favorite_bin",202,214,7,9.12132970171806,4.067980178057031,1.827327005072163,0.000999900009999,20260626,10000

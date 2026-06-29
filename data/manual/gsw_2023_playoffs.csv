@@ -1,0 +1,8 @@
+date,gsw_ml,opponent,opponent_ml,elo_prob_gsw,gsw_score,opponent_score,source_note
+2023-04-15,-110,SAC,-110,0.449843,123,126,Manually sourced Golden State playoff game absent from SBR expansion file.
+2023-04-17,-145,SAC,125,0.435945,106,114,Manually sourced Golden State playoff game absent from SBR expansion file.
+2023-04-26,-125,SAC,105,0.443237,123,116,Manually sourced Golden State playoff game absent from SBR expansion file.
+2023-04-30,-105,SAC,-105,0.394052,120,100,Manually sourced Golden State playoff game absent from SBR expansion file.
+2023-05-06,125,LAL,-155,0.369586,97,127,Manually sourced Golden State playoff game absent from SBR expansion file.
+2023-05-08,130,LAL,-155,0.330216,101,104,Manually sourced Golden State playoff game absent from SBR expansion file.
+2023-05-12,155,LAL,-175,0.347847,101,122,Manually sourced Golden State playoff game absent from SBR expansion file.

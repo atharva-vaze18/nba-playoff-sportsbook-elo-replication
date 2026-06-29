@@ -1,0 +1,4 @@
+benchmark,coverage,playoff_team_rows,estimate_pct,se_pct,ci_low_pct,ci_high_pct,wild_bootstrap_p,sportsbook_brier,model_brier
+Paine Elo,2009-2023,2252,8.65,1.87,4.99,12.30,.001,.207,.218
+Archived FiveThirtyEight,2016-2022,1082,13.13,2.89,7.46,18.80,.001,.206,.221
+Prespecified rolling logit,2009-2023,2252,4.33,1.49,1.42,7.25,.008,.207,.216

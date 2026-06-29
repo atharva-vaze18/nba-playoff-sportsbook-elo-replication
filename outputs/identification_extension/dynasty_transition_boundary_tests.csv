@@ -1,0 +1,13 @@
+test,expected,actual,passed
+SAS_2009,True,True,True
+SAS_2010,False,False,True
+LAL_2010,False,False,True
+LAL_2011,True,True,True
+MIA_2013,False,False,True
+MIA_2014,True,True,True
+CLE_2017,False,False,True
+CLE_2018,True,True,True
+GSW_2017,False,False,True
+GSW_2018,True,True,True
+GSW_2021,True,True,True
+GSW_2022,False,False,True

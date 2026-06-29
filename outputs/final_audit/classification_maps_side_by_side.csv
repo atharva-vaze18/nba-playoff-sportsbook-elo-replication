@@ -1,0 +1,91 @@
+definition,season_end,dynasty_teams
+published_map,2008,SAS
+published_map,2009,SAS
+published_map,2010,"LAL, SAS"
+published_map,2011,"LAL, SAS"
+published_map,2012,LAL
+published_map,2013,"LAL, MIA"
+published_map,2014,"LAL, MIA"
+published_map,2015,MIA
+published_map,2016,MIA
+published_map,2017,MIA
+published_map,2018,"CLE, GSW"
+published_map,2019,"CLE, GSW"
+published_map,2020,"CLE, GSW"
+published_map,2021,GSW
+published_map,2022,GSW
+published_map,2023,GSW
+published_map,2024,GSW
+published_map,2025,GSW
+strict_mechanical,2008,SAS
+strict_mechanical,2009,SAS
+strict_mechanical,2010,"LAL, SAS"
+strict_mechanical,2011,"LAL, SAS"
+strict_mechanical,2012,LAL
+strict_mechanical,2013,"LAL, MIA"
+strict_mechanical,2014,"LAL, MIA"
+strict_mechanical,2015,MIA
+strict_mechanical,2016,MIA
+strict_mechanical,2017,MIA
+strict_mechanical,2018,"CLE, GSW"
+strict_mechanical,2019,"CLE, GSW"
+strict_mechanical,2020,"CLE, GSW"
+strict_mechanical,2021,GSW
+strict_mechanical,2022,GSW
+strict_mechanical,2023,GSW
+strict_mechanical,2024,GSW
+strict_mechanical,2025,GSW
+canonical,2008,SAS
+canonical,2009,SAS
+canonical,2010,"LAL, SAS"
+canonical,2011,"LAL, SAS"
+canonical,2012,LAL
+canonical,2013,"LAL, MIA"
+canonical,2014,"LAL, MIA"
+canonical,2015,MIA
+canonical,2016,MIA
+canonical,2017,MIA
+canonical,2018,"CLE, GSW"
+canonical,2019,"CLE, GSW"
+canonical,2020,"CLE, GSW"
+canonical,2021,GSW
+canonical,2022,GSW
+canonical,2023,GSW
+canonical,2024,GSW
+canonical,2025,GSW
+implemented_asymmetric_helper,2008,"LAL, SAS"
+implemented_asymmetric_helper,2009,SAS
+implemented_asymmetric_helper,2010,"LAL, SAS"
+implemented_asymmetric_helper,2011,"LAL, SAS"
+implemented_asymmetric_helper,2012,"LAL, SAS"
+implemented_asymmetric_helper,2013,"LAL, MIA"
+implemented_asymmetric_helper,2014,"LAL, MIA"
+implemented_asymmetric_helper,2015,"LAL, MIA"
+implemented_asymmetric_helper,2016,"LAL, MIA"
+implemented_asymmetric_helper,2017,MIA
+implemented_asymmetric_helper,2018,"CLE, GSW, MIA"
+implemented_asymmetric_helper,2019,"CLE, GSW, MIA"
+implemented_asymmetric_helper,2020,"CLE, GSW"
+implemented_asymmetric_helper,2021,GSW
+implemented_asymmetric_helper,2022,GSW
+implemented_asymmetric_helper,2023,GSW
+implemented_asymmetric_helper,2024,GSW
+implemented_asymmetric_helper,2025,GSW
+legacy_four_year_only,2008,SAS
+legacy_four_year_only,2009,SAS
+legacy_four_year_only,2010,
+legacy_four_year_only,2011,LAL
+legacy_four_year_only,2012,LAL
+legacy_four_year_only,2013,LAL
+legacy_four_year_only,2014,MIA
+legacy_four_year_only,2015,MIA
+legacy_four_year_only,2016,MIA
+legacy_four_year_only,2017,
+legacy_four_year_only,2018,"CLE, GSW"
+legacy_four_year_only,2019,"CLE, GSW"
+legacy_four_year_only,2020,"CLE, GSW"
+legacy_four_year_only,2021,GSW
+legacy_four_year_only,2022,
+legacy_four_year_only,2023,
+legacy_four_year_only,2024,
+legacy_four_year_only,2025,

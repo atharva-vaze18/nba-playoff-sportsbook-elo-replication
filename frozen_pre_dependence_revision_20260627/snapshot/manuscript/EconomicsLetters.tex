@@ -1,0 +1,283 @@
+\documentclass[11pt, letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\usepackage{setspace}
+
+\setstretch{1.06}
+\setlength{\parindent}{0.35in}
+\captionsetup[table]{position=top,skip=4pt,font=small,labelfont=bf}
+
+\title{\bfseries\large Recent franchise success and sportsbook--model disagreement in NBA playoff betting markets}
+\author{Atharva Vaze\thanks{Naperville, Illinois, USA. Email:
+vaze.atharva18@gmail.com. ORCID: 0009-0000-3465-7578. Data and replication
+code accompany this submission.}}
+\date{2026-06-26}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Using NBA moneylines for 2008--2023, I compare no-vig closing
+sportsbook probabilities with pre-game statistical forecasts. A predetermined
+dynasty indicator is associated with an 8.65-point sportsbook-minus-Paine-Elo
+gap in playoff games and a 7.46-point within-franchise playoff gap. A continuous
+index of predetermined recent success better describes the pattern: the binary
+playoff interaction falls to 4.50 points after the index is included. The gap
+remains positive against archived FiveThirtyEight and prespecified rolling
+forecasts, but ranges from 4.33 to 13.13 points and is attenuated by
+player-informed forecasts. Sportsbook probabilities have lower forecast loss
+than the benchmarks. The evidence supports structured, benchmark-dependent
+disagreement associated with recent franchise prominence, not sportsbook
+error, causality, sentiment, or profitability.
+\medskip
+
+\noindent \textbf{JEL:} G14, G41, Z23. \quad
+\textbf{Keywords:} sportsbook prices; forecast disagreement; franchise
+prominence; NBA; sports betting.
+\end{abstract}
+
+\section{Introduction}
+
+Sportsbook prices and public statistical forecasts provide game-level measures
+of beliefs about the same outcome. I ask whether their disagreement is
+systematically related to an NBA franchise's recent success, particularly in
+the playoffs. The original design used a mechanical ``dynasty'' threshold. A
+final audit shows that the published classification exactly implements the
+intended rule, but transition and model-comparison evidence indicates that the
+indicator is better interpreted as a marker of accumulating franchise
+prominence than as a discrete treatment.
+
+The core descriptive result survives this reframing. In playoff games, teams
+meeting the predetermined threshold receive higher no-vig sportsbook
+probabilities relative to pre-game Elo than other teams. The pattern survives
+franchise fixed effects and alternative forecast benchmarks, although its
+magnitude is model-dependent and smaller against player-informed forecasts.
+Sportsbook probabilities also have lower Brier score and log loss. These facts
+rule out an interpretation based simply on sportsbook forecast inferiority.
+They do not establish a causal reputation effect, bettor sentiment, market
+inefficiency, or a profitable betting strategy.
+
+This diagnostic approach complements evidence that sentiment, identity, and
+bettor preferences may enter sports prices (Levitt, 2004; Paul and Weinbach,
+2005; Franck et al., 2011; Feddersen et al., 2017, 2018, 2020). It contributes
+a paired no-vig construction, a mechanically predetermined success measure,
+within-franchise estimates, transition placebos, and direct comparisons across
+forecast families.
+
+\section{Data and design}
+
+The 2008--2020 moneylines come from Brodkey's archive, described as sourced
+from SportsBookReviewsOnline; 2021--2023 rows come from an additional SBR
+archive matched to NBA results and Elo data (Brodkey, n.d.; Paine, n.d.). The
+files contain paired closing moneylines for both teams. They do not establish
+one constant bookmaker or timestamp protocol over the full sample. A separate
+2018--2019 file is attributed in published research to Westgate closing lines,
+but its prices exactly match the corresponding baseline archive and therefore
+provide a fixed-book attribution check rather than an independent price source.
+
+American moneylines are converted to raw implied probabilities and normalized
+within game:
+\[
+p^{book}_i=\frac{p^{raw}_i}{p^{raw}_i+p^{raw}_j},\qquad
+p^{raw}(ML)=\begin{cases}100/(ML+100),&ML>0,\\
+|ML|/(|ML|+100),&ML<0.\end{cases}
+\]
+The outcome is (Gap_i=100(p^{book}_i-p^{model}_i)), in percentage points.
+The primary sample contains 2,252 playoff team-game observations from 2009--2023.
+
+For season (S), a franchise satisfies the canonical binary rule when, using
+only completed seasons before (S), it has (i) at least two championships or
+at least three Finals appearances in the prior seven seasons and (ii) at least
+one championship in the prior four. An independent reconstruction equals the
+published map in every franchise-season. The eight cells flagged in an interim
+audit arose from comparison with a superseded four-year-only helper, not from
+manual overrides, relocation handling, season indexing, or look-ahead.
+
+The headline model includes a quadratic in the Paine Elo probability, home
+status, playoff-round fixed effects, and season fixed effects. Playoff standard
+errors cluster by series. Panel models add franchise fixed effects and flexible
+Elo-probability bins; their standard errors cluster by team-season. Wild-cluster
+bootstrap p-values use fixed seeds.
+
+I also construct a predetermined recent-success index: the equal-weight mean
+of standardized prior-seven-season titles, prior-seven-season Finals,
+prior-three-season regular-season winning percentage, prior-season playoff
+depth, and consecutive playoff appearances. Every component uses information
+available before the season.
+
+\section{Results}
+
+\begin{table}[!htbp]
+\centering
+\caption{Canonical classification, within-franchise estimates, and timing}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Specification or test & Estimate & SE & 95\% CI & Wild (p) & (N) \\
+\midrule
+All-playoff binary indicator & 8.65 & 1.87 & [4.99, 12.30] & .001 & 2,252 \\
+Binary (\times) playoff, all games & 9.03 & 2.01 & [5.09, 12.96] & .001 & 36,104 \\
+Within-franchise playoff total & 7.46 & 1.75 & [4.04, 10.88] & .004 & 36,104 \\
+Success index (\times) playoff & 2.87 & 0.53 & [1.84, 3.91] & .001 & 36,104 \\
+Binary (\times) playoff, with index & 4.50 & 2.23 & [0.14, 8.86] & .056 & 36,104 \\
+Future qualification within 3 years & 4.07 & 1.54 & [1.06, 7.09] & .060 & 31,858 \\
+\bottomrule
+\end{tabular}
+\caption*{\footnotesize Estimates are percentage points. The first row uses
+quadratic Elo, home, round, and season controls and 204 series clusters. Panel
+models include franchise, season, and Elo-bin fixed effects with 444
+team-season clusters. (^{a})Holm-adjusted wild-bootstrap p-value across the
+three cumulative future-qualification horizons.}
+\end{table}
+
+Table 1 reports the central estimates. The canonical all-playoff coefficient is
+8.65 points (SE 1.87). The within-franchise model implies a 7.46-point playoff
+total, so permanently famous franchise differences do not account for the
+entire association. The all-games binary-by-playoff interaction is 9.03 points.
+
+The continuous index is strongly associated with the playoff gap: one standard
+deviation corresponds to 2.87 points. When both measures enter, the binary
+interaction falls to 4.50 points with wild p = .056; the binary main and
+interaction terms are jointly insignificant at p = .081. Cross-validation by
+held-out season also slightly favors the continuous model (mean squared error
+93.66 versus 93.91). These comparisons favor recent franchise prominence over
+a sharp threshold interpretation.
+
+Timing evidence is mixed. The playoff event-study leads are not jointly
+significant at p = .325, while post-qualification coefficients are jointly
+positive. However, the cumulative three-year future-qualification coefficient
+is 4.07 points; its wild p-value is .020 and its Holm-adjusted p-value is .060.
+The evidence therefore does not establish a clean onset at qualification and
+is compatible with success or prominence accumulating beforehand.
+
+\begin{table}[!htbp]
+\centering
+\caption{Alternative forecast benchmarks and forecast performance}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Benchmark & Years & PO (N) & Gap & SE & Wild (p) & Book/model Brier \\
+\midrule
+Paine Elo & 2009--23 & 2,252 & 8.65 & 1.87 & .001 & .207/.218 \\
+Archived FiveThirtyEight & 2016--22 & 1,082 & 13.13 & 2.89 & .001 & .206/.221 \\
+Prespecified rolling logit & 2009--23 & 2,252 & 4.33 & 1.49 & .008 & .207/.216 \\
+CARMELO-linked field & 2016--19 & 650 & 9.90 & 3.58 & .011 & .192/.207 \\
+RAPTOR-linked field & 2019--20 & 332 & 6.53 & 2.19 & .046 & .218/.231 \\
+\bottomrule
+\end{tabular}
+\caption*{\footnotesize Gap is the adjusted all-playoff binary coefficient in
+percentage points. Book/model Brier reports sportsbook loss first. The archived
+CARMELO- and RAPTOR-linked fields lack preserved model-version metadata and are
+reported as player-informed sensitivities, not complete injury controls.}
+\end{table}
+
+Table 2 shows that the sign is not specific to Paine Elo, but the magnitude is
+benchmark-sensitive. It is 13.13 points against an official archive of
+real-time FiveThirtyEight forecasts and 4.33 points against a prespecified
+expanding-window logistic model that never uses sportsbook odds or the success
+measures. The official archive matches all 17,070 eligible team-game rows in
+2016--2022 with no outcome disagreement. Sportsbook probabilities have lower
+playoff Brier score and log loss than each benchmark; against Paine Elo, log
+loss is .600 versus .626.
+
+Player-informed fields attenuate the binary gap on common samples. The Paine
+Elo estimate for 2016--2019 is 14.46 points, compared with 9.90 against the
+CARMELO-linked field; for 2019--2020 the comparison is 12.15 versus 6.53 against
+the RAPTOR-linked field. This is evidence that roster information explains part
+of the disagreement, but the remaining positive coefficients, short coverage,
+and incomplete archive metadata preclude a complete player-availability claim.
+
+The Westgate-attributed 2018--2019 playoff slice yields 13.64 points (SE 3.04,
+wild p = .036, 164 team-game observations and 15 series). Because these prices
+exactly equal the baseline archive, the check improves source attribution for
+one season but is not an independent replication. No inspected file contains
+credibly documented same-book opening and closing moneylines or compatible
+public betting shares, so line movement and demand mechanisms remain untested.
+
+\section{Interpretation and conclusion}
+
+Recent franchise success is associated with a positive difference between
+closing sportsbook probabilities and several pre-game statistical forecasts in
+NBA playoff games. The canonical binary estimate survives franchise fixed
+effects, but timing, continuous-model comparisons, and player-informed
+benchmarks weaken a discrete dynasty-onset interpretation. The magnitude also
+depends materially on the forecast benchmark.
+
+The dynasty-by-Elo-underdog interaction is 1.22 points with wild p = .478, so
+the pattern is not statistically specific to Elo underdogs. Lower sportsbook
+forecast loss further means that the level gap cannot be read as sportsbook
+error. Without bettor composition, order flow, timestamped opening lines, or a
+complete pre-game player-availability panel, reputation-sensitive demand and
+roster information cannot be separated. The strongest defensible conclusion
+is structured, benchmark-dependent forecast disagreement associated with
+recent franchise prominence.
+
+\section*{Disclosure statement}
+No potential conflict of interest was reported by the author.
+
+\section*{Funding}
+This research received no external funding.
+
+\section*{Data availability}
+Data, code, prespecification memos, source audits, and machine-readable outputs
+are included in the replication package. Third-party files retain their source
+terms. The official FiveThirtyEight checking-our-work archive is distributed
+under CC BY 4.0.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The author used generative AI tools to assist with drafting, code organization,
+empirical-audit implementation, and consistency checks. The author reviewed
+the content, reran the code, checked the reported results, and takes full
+responsibility for the article.
+
+\section*{References}
+\small
+
+Brodkey, D., n.d. \textit{nba\_betting}. GitHub repository. Available at:
+\url{https://github.com/davidbrodkey/nba_betting}.
+
+Feddersen, A., Humphreys, B.R., Soebbing, B.P., 2017. Sentiment bias and asset
+prices: Evidence from sports betting markets and social media. \textit{Economic
+Inquiry} 55, 1119--1129.
+
+Feddersen, A., Humphreys, B.R., Soebbing, B.P., 2018. Sentiment bias in
+National Basketball Association betting. \textit{Journal of Sports Economics}
+19, 455--472.
+
+Feddersen, A., Humphreys, B.R., Soebbing, B.P., 2020. Casual bettors and
+sentiment bias in NBA and NFL betting. \textit{Applied Economics} 52,
+5797--5806.
+
+FiveThirtyEight, 2022. How good are FiveThirtyEight forecasts? Available at:
+\url{https://fivethirtyeight.com/features/when-we-say-70-percent-it-really-means-70-percent/}.
+
+FiveThirtyEight, 2023. How our NBA predictions work. Available at:
+\url{https://fivethirtyeight.com/methodology/how-our-nba-predictions-work/}.
+
+Franck, E., Verbeek, E., N\"{u}esch, S., 2011. Sentimental preferences and the
+organizational regime of betting markets. \textit{Southern Economic Journal}
+78, 502--518.
+
+Levitt, S.D., 2004. Why are gambling markets organised so differently from
+financial markets? \textit{Economic Journal} 114, 223--246.
+
+Paine, N., n.d. \textit{NBA-elo}. GitHub repository. Available at:
+\url{https://github.com/Neil-Paine-1/NBA-elo}. Exact CSV archived in the
+replication package.
+
+Paul, R.J., Weinbach, A.P., 2005. Bettor misperceptions in the NBA: The
+overbetting of large favorites and the hot hand. \textit{Journal of Sports
+Economics} 6, 390--400.
+
+Silver, N., Fischer-Baum, R., 2015. How we calculate NBA Elo ratings.
+\textit{FiveThirtyEight}. Available at:
+\url{https://fivethirtyeight.com/features/how-we-calculate-nba-elo-ratings/}.
+
+\end{document}

@@ -1,0 +1,14 @@
+specification,estimate_pct,SE_pct,N,clusters,material_reduction_or_reversal
+automated_baseline_no_vig,9.12132970171806,2.017969007428585,1126,204,False
+exclude_market_favorites_within_elo_underdogs,7.006287921124775,1.8576445768770413,968,203,False
+elo_and_market_agree_on_underdog_status,7.006287921124775,1.8576445768770413,968,203,False
+early_period_2008_2015,5.691223957166293,2.5464679443746387,585,105,False
+late_period_2016_2023,12.589705063418544,2.9617496456621293,541,99,False
+raw_probabilities,9.583204923386951,2.0982736322946844,1126,204,False
+no_vig_probabilities,9.12132970171806,2.017969007428585,1126,204,False
+playoff_round_conference_finals,20.74044646136743,6.444792817493802,57,10,False
+playoff_round_conference_semifinals,11.41254923706747,5.935854556031928,107,20,False
+playoff_round_finals,3.380636610382453,8.798435857410567,28,5,True
+playoff_round_first_round,18.673144102046685,4.793340573400525,216,40,False
+playoff_round_play_in,,,1,1,False
+playoff_round_playoffs_unspecified,6.376349877031329,2.3511243461397817,717,128,False

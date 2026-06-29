@@ -1,0 +1,46 @@
+{
+  "freeze_date": "2026-06-28",
+  "source": "EconomicsLetters.tex, Table 2, before common-sample analysis",
+  "results": [
+    {
+      "benchmark": "Paine Elo",
+      "coverage": "2009-2023",
+      "playoff_team_rows": 2252,
+      "estimate_pct": 8.65,
+      "se_pct": 1.87,
+      "ci_95_pct": [4.99, 12.30],
+      "wild_bootstrap_p": 0.001,
+      "sportsbook_brier": 0.207,
+      "model_brier": 0.218
+    },
+    {
+      "benchmark": "Archived FiveThirtyEight",
+      "coverage": "2016-2022",
+      "playoff_team_rows": 1082,
+      "estimate_pct": 13.13,
+      "se_pct": 2.89,
+      "ci_95_pct": [7.46, 18.80],
+      "wild_bootstrap_p": 0.001,
+      "sportsbook_brier": 0.206,
+      "model_brier": 0.221
+    },
+    {
+      "benchmark": "Prespecified rolling logit",
+      "coverage": "2009-2023",
+      "playoff_team_rows": 2252,
+      "estimate_pct": 4.33,
+      "se_pct": 1.49,
+      "ci_95_pct": [1.42, 7.25],
+      "wild_bootstrap_p": 0.008,
+      "sportsbook_brier": 0.207,
+      "model_brier": 0.216
+    }
+  ],
+  "input_sha256": {
+    "outputs/final_audit/canonical_analysis_team_games.csv": "a5db02d5683698b1e1a724a39dee5b1e53562ad1ec61f6fe891319087ea0f37d",
+    "data/raw/nba_elo_neil.csv": "be12a0ffcf49820ec967bfc4e838d477728a345753e4ebcc8e1b455cc98d8bff",
+    "data/external/fivethirtyeight/checking_our_work_nba_games.csv": "fb99d5a4870ae761684313b36433926f9f53b0e0d272b922c73aa287da20ab20",
+    "outputs/final_audit/rolling_benchmark_game_predictions.csv": "025c00bc9b8a157477cd2d7e71487ef0a116122764617d8c324c63c5e5672ce6",
+    "scripts/13_benchmark_analysis.py": "76702628c09ce56ea8be73394e317f8606b998940f29bdebbb13f9a0d9953b7b"
+  }
+}

@@ -1,0 +1,7 @@
+sample,specification,dynasty_N,comparison_N,difference_pct,SE_pct,p_value_wild_cluster
+all_playoff,automated_baseline_excludes_manual_gsw_2023,213,2039,8.119732720103471,1.6009829127108937,
+all_playoff,robustness_includes_manual_gsw_2023,220,2046,8.16183349619839,1.555442038284222,
+all_playoff,manual_inclusion_minus_automated_baseline,7,7,0.04210077609491947,,
+playoff_elo_underdogs,automated_baseline_excludes_manual_gsw_2023,94,1032,9.12132970171806,2.017969007428585,
+playoff_elo_underdogs,robustness_includes_manual_gsw_2023,101,1032,9.091480296824821,1.8936133122633103,
+playoff_elo_underdogs,manual_inclusion_minus_automated_baseline,7,0,-0.029849404893239395,,

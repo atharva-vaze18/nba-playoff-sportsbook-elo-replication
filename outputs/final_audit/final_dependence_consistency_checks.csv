@@ -1,0 +1,9 @@
+check,passed
+pair audit complete,True
+no pair exclusions,True
+clustering leaves coefficients unchanged,True
+one row per game,True
+continuous index labeled exploratory,True
+main benchmark set limited to three,True
+abstract omits player fields,True
+multiway wild bootstrap not claimed,True

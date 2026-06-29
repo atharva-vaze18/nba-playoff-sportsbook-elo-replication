@@ -1,0 +1,3 @@
+benchmark,field,years,nonmissing_team_rows,paired_team_rows,pair_match_rate,max_pair_sum_deviation,minimum_probability,maximum_probability,playoff_team_rows,dynasty_playoff_team_rows
+Archived CARMELO-linked forecast field,carmelo_probability,2016-2019,10488,10488,1.0,1.1102230246251565e-15,0.0134071608103671,0.986592839189633,650,79
+Archived RAPTOR-linked forecast field,raptor_probability,2019-2020,4910,4910,1.0,1.1102230246251565e-15,0.0163767425955629,0.983623257404437,332,22

@@ -1,0 +1,9 @@
+event_category,event_label,franchises,franchise_count,team_game_observations,playoff_observations
+event_le_m4,<=-4,CLE;GSW;MIA,3,1083,51
+event_m3,-3,CLE;GSW;MIA,3,292,46
+event_m2,-2,CLE;GSW;MIA,3,310,66
+omitted_m1,-1 (omitted),CLE;GSW;LAL;MIA,4,390,78
+event_0,0,CLE;GSW;LAL;MIA,4,416,88
+event_p1,+1,CLE;GSW;LAL;MIA;SAS,5,465,57
+event_p2,+2,CLE;GSW;LAL;MIA;SAS,5,382,22
+event_ge_p3,>=+3,CLE;GSW;LAL;MIA;SAS,5,2983,217

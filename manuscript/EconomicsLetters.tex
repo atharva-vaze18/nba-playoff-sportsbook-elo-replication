@@ -1,0 +1,295 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\usepackage{setspace}
+
+\setstretch{1.06}
+\setlength{\parindent}{0.35in}
+\captionsetup[table]{position=top,skip=4pt,font=small,labelfont=bf}
+
+\title{\bfseries\large Recent franchise success and sportsbook--model disagreement in NBA playoff betting markets}
+\author{Atharva Vaze\thanks{Neuqua Valley High School, Naperville, Illinois, USA. Email:
+vaze.atharva18@gmail.com. ORCID: 0009-0000-3465-7578.}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Using NBA moneylines from 2008--2023, I compare no-vig closing
+sportsbook probabilities with pre-game forecasts. A predetermined
+recent-success indicator is associated with an 8.65-point
+sportsbook-minus-Paine-Elo playoff gap; the franchise-fixed-effects estimate is
+7.46 points. On identical 2016--2022 games, estimates are 13.76 for Paine Elo,
+13.13 for archived FiveThirtyEight forecasts (FiveThirtyEight, n.d.), and 8.25
+for a prespecified rolling logit. The sign is stable, but much of the full-sample
+range reflects coverage
+and pairwise magnitudes are not uniformly distinguishable. Sportsbook
+probabilities have lower forecast loss. The evidence does not establish
+sportsbook error, causality, sentiment, or profitability.
+\medskip
+
+\noindent \textbf{JEL:} G14, G41, Z23. \quad
+\textbf{Keywords:} sportsbook prices; forecast disagreement; franchise
+prominence; NBA; sports betting.
+\end{abstract}
+
+\section{Introduction}
+
+Sportsbook prices and public statistical forecasts provide game-level
+probability assessments of the same outcome. This paper asks whether their
+disagreement is systematically related to an NBA franchise's recent success,
+particularly in the playoffs. I measure success using a predetermined binary
+rule and an exploratory continuous index constructed entirely from information
+available before each season. An independent reconstruction reproduces the
+binary classification in every franchise-season.
+
+The central result is descriptive. In playoff games, teams satisfying the
+binary rule exhibit higher no-vig sportsbook probabilities relative to the
+statistical benchmarks. The association survives franchise fixed effects,
+two-way clustering by team-season and game, and alternative forecasts. A
+deterministic one-observation-per-game design gives the same direction. On exact
+common games, the benchmark coefficients converge relative to their
+full-period range, and their magnitudes are not uniformly distinguishable.
+Sportsbook probabilities also have lower Brier score and log loss. The evidence
+therefore concerns structured forecast disagreement, not sportsbook error,
+bettor sentiment, market inefficiency, or a profitable strategy.
+
+This diagnostic approach complements evidence that sentiment, identity, and
+bettor preferences may enter sports prices (Levitt, 2004; Paul and Weinbach,
+2005; Franck et al., 2011; Feddersen et al., 2017, 2018, 2020). It contributes
+a paired no-vig construction, predetermined success measures, within-franchise
+estimates, dependence-robust inference, and comparisons across forecast
+families.
+
+\section{Materials and methods}
+
+The 2008--2020 moneylines come from Brodkey's archive, described as sourced
+from SportsBookReviewsOnline; 2021--2023 rows come from an additional SBR
+archive matched to NBA results and Elo data (Brodkey, n.d.; Paine, n.d.). The
+files provide paired closing moneylines for both teams but do not establish one
+constant bookmaker or timestamp protocol over the full period. A published
+study attributes the inspected 2018--2019 SBR file to Westgate closing
+moneylines (Walsh and Joshi, 2024); its prices exactly match the corresponding
+baseline rows, so it is a source-attribution check rather than an independent
+price replication.
+
+For team (i) against opponent (j), raw implied probabilities from both
+American moneylines are normalized within game. The dependent variable is
+\[
+\mathrm{Gap}_i=100\left(p_i^{\mathrm{book}}-p_i^{\mathrm{model}}\right),
+\]
+in percentage points. The main sample contains 36,104 team-perspective rows,
+including 2,252 playoff rows. These form exactly 18,052 complete games. Within
+every game, no-vig sportsbook probabilities and Paine-Elo probabilities sum to
+one, outcomes are complementary, and the two gaps are negatives to numerical
+precision.
+
+For season (S), the binary rule equals one when, using only completed seasons
+before (S), a franchise has (i) at least two championships or at least three
+Finals appearances in the prior seven seasons and (ii) at least one championship
+in the prior four. The exploratory recent-success index equally weights
+standardized prior-seven-season titles, prior-seven-season Finals, rolling
+three-season winning percentage, prior-season playoff depth, and consecutive
+playoff appearances. It was developed during the extension after transition
+and placebo results were inspected. Equal weights were fixed before estimating
+the index regressions; the comparison is therefore exploratory, not
+confirmatory.
+
+The all-playoff model controls for a quadratic in forecast probability, home
+status, playoff round, and season, with series-clustered inference. Panel models
+add franchise fixed effects and forecast-probability bins where indicated. Their
+preferred covariance is clustered two ways by team-season and unique game,
+using the standard inclusion-exclusion covariance. One-way team-season, game,
+and wild-cluster sensitivities appear in the appendix; no multiway
+wild-bootstrap validity is claimed.
+
+As a structural check, I also retain one deterministic row per game: the home
+team where home status is known and the alphabetically first franchise
+otherwise. Regressors are the oriented team's status minus its opponent's
+status. This orientation never uses success, outcomes, odds, or forecasts.
+
+\section{Results}
+
+\begin{table}[!htbp]
+\centering
+\caption{Main association, timing, and dependence-corrected inference}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Term & Est. & SE & 95\% CI & p values & N & Clusters \\
+\midrule
+All-playoff binary & 8.65 & 1.87 & [4.99, 12.30] & .001 & 2,252 & 204 series \\
+Binary × playoff & 9.03 & 2.02 & [5.06, 12.99] & <.001 & 36,104 & 444 / 18,052 \\
+Dynasty effect in playoffs, franchise FE & 7.46 & 1.76 & [4.01, 10.92] & <.001 & 36,104 & 444 / 18,052 \\
+Success index × playoff & 2.87 & 0.53 & [1.84, 3.91] & <.001 & 36,104 & 444 / 18,052 \\
+Binary × playoff, controlling for index & 4.50 & 2.25 & [0.08, 8.91] & .046 & 36,104 & 444 / 18,052 \\
+Future qualification within 3 years & 4.07 & 1.54 & [1.05, 7.10] & .009 / .060 & 31,858 & 392 / 17,828 \\
+\bottomrule
+\end{tabular}
+\caption*{\footnotesize Estimates are percentage points. The first row uses
+series clustering and a series wild-bootstrap p-value. Remaining rows use
+analytic two-way team-season/game clustering; cluster counts list team-seasons
+then games. For future qualification, p-values are analytic two-way / Holm-
+adjusted one-way wild across the three cumulative horizons. Index specifications
+are exploratory.}
+\end{table}
+
+Table 1 reports the principal estimates. The all-playoff binary coefficient is
+8.65 points (SE 1.87). The franchise-fixed-effects model implies a 7.46-point
+playoff effect (two-way SE 1.76), while the all-games binary-by-playoff
+interaction is 9.03 points (two-way SE 2.02). Correcting for paired-game
+dependence therefore leaves the economic magnitude and uncertainty essentially
+unchanged.
+
+The exploratory continuous index also predicts the playoff gap: one standard
+deviation corresponds to 2.87 points. When both measures enter, the binary
+interaction falls to 4.50 points. Held-out-season mean squared error is 93.66
+for the continuous model and 93.91 for the binary model. The index and
+attenuation favor, but do not decisively establish, a gradual recent-success
+interpretation.
+
+Timing evidence is likewise suggestive rather than dispositive. Playoff
+event-study leads are not jointly significant (p = .325). Future qualification
+within three years is associated with a 4.07-point gap. The analytic two-way
+clustered p-value is .009, while the Holm-adjusted wild-bootstrap p-value across
+the three tested cumulative horizons is .060. A clean onset at formal
+qualification is therefore not established.
+
+The one-row-per-game results are directionally consistent. The relative binary
+interaction is 8.58 points (season-clustered SE 2.50), and the relative-success
+interaction is 2.75 points (SE 0.44). With both included, the binary interaction
+is 4.20 points (SE 2.57) and the index interaction is 2.02 points (SE 0.24).
+Because these regressions compare the oriented team directly with its opponent,
+their estimand is not identical to the team-row coefficient; direction and
+economic scale are the relevant checks.
+
+\begin{table}[!htbp]
+\centering
+\caption{Common-sample forecast-benchmark comparison}
+\scriptsize
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Benchmark & Years & Playoff N & Est. & SE & 95\% CI & Wild-bootstrap p & Book Brier & Model Brier \\
+\midrule
+Paine Elo & 2016--22 & 1,082 & 13.76 & 2.84 & [8.18, 19.33] & .001 & .206 & .222 \\
+538 archive & 2016--22 & 1,082 & 13.13 & 2.89 & [7.46, 18.80] & .001 & .206 & .221 \\
+Rolling logit & 2016--22 & 1,082 & 8.25 & 2.05 & [4.24, 12.26] & .001 & .206 & .218 \\
+\bottomrule
+\end{tabular}
+\caption*{\footnotesize Adjusted all-playoff binary coefficients on the same
+1,082 team rows (541 games; 99 playoff series). Inference clusters by series;
+all wild-bootstrap p-values use 999 repetitions and the same seed.}
+\end{table}
+
+Table 2 evaluates all three forecasts on identical 2016--2022 games. The
+coefficients are 13.76 points for Paine Elo, 13.13 for the archived
+FiveThirtyEight forecast, and 8.25 for the prespecified rolling logit. Paine and
+rolling estimates rise from 8.65 and 4.33 on their full 2009--2023 samples,
+while the FiveThirtyEight estimate is unchanged. Because every eligible row in
+the overlap period matches all three forecasts, model-match selection does not
+explain the change; calendar coverage explains much of the original range.
+
+Stacked same-series tests give coefficient differences of 0.63 points for Paine
+minus FiveThirtyEight (SE 1.56; wild p = .739), 5.51 for Paine minus rolling
+(SE 2.67; wild p = .049), and 4.88 for FiveThirtyEight minus rolling (SE 3.02;
+wild p = .131). Thus all three coefficients are positive, but their magnitudes
+are not uniformly distinguishable. On the common sample, sportsbook Brier score
+is .206 versus .222, .221, and .218; sportsbook log loss is .602 versus .633,
+.635, and .626.
+
+Short player-informed subsamples yield smaller coefficients, although incomplete
+model-version metadata make this evidence provisional; details are confined to
+the appendix. The odds files do not contain credibly documented same-book
+opening and closing moneylines or compatible public betting shares, so line
+movement and demand mechanisms remain untested.
+
+\section{Discussion}
+
+Predetermined recent franchise success is associated with sportsbook--model
+disagreement in NBA playoff games. The association survives franchise fixed
+effects, two-way clustering, and a one-row-per-game design, and remains positive
+across three forecast families. Much of its variation across benchmark-period
+combinations reflects calendar coverage. On identical games, one of three
+pairwise differences is borderline under wild-cluster inference, so magnitudes
+are not uniformly distinguishable. Exploratory continuous-index evidence favors
+gradual prominence over sharp binary onset without decisively separating them.
+
+Lower sportsbook forecast loss means the positive level gap is not evidence of
+sportsbook error. Without bettor composition, order flow, timestamped opening
+lines, or a complete pre-game availability panel, the analysis does not
+establish sentiment, causality, market inefficiency, or profitability.
+
+\section*{Disclosure statement}
+No potential conflict of interest was reported by the author.
+
+\section*{Funding}
+This research received no external funding.
+
+\section*{Data availability}
+Data, code, frozen outputs, source audits, and machine-readable results are
+included in the replication package. The FiveThirtyEight checking-our-work data
+are distributed under CC BY 4.0. Third-party files retain their source terms.
+
+\section*{Declaration of generative AI use}
+During the preparation of this work, the author used Anthropic's Claude Opus
+(exact version not retained) and OpenAI Codex (GPT-5) to assist with manuscript
+drafting and code implementation. The research question, hypothesis, variable
+definitions, study design, interpretation, and final manuscript decisions were
+developed by the author. The author reviewed, edited, and verified the AI-assisted
+outputs, reran the replication code, checked the data sources and reported results,
+and takes full responsibility for the article.
+
+\section*{References}
+\small
+
+Brodkey, D., n.d. \textit{nba\_betting}. GitHub repository. Available at:
+\url{https://github.com/davidbrodkey/nba_betting}.
+
+Feddersen, A., Humphreys, B.R., Soebbing, B.P., 2017. Sentiment bias and asset
+prices: Evidence from sports betting markets and social media. \textit{Economic
+Inquiry} 55, 1119--1129.
+
+Feddersen, A., Humphreys, B.R., Soebbing, B.P., 2018. Sentiment bias in
+National Basketball Association betting. \textit{Journal of Sports Economics}
+19, 455--472.
+
+Feddersen, A., Humphreys, B.R., Soebbing, B.P., 2020. Casual bettors and
+sentiment bias in NBA and NFL betting. \textit{Applied Economics} 52,
+5797--5806.
+
+FiveThirtyEight, n.d. \textit{How Good Are FiveThirtyEight Forecasts? Game-Level
+Forecast Data}. \texttt{checking-our-work-data} GitHub repository, commit
+\texttt{f6d5b2e1d6da2889345d381c41431f9a4ee208dd}, CC BY 4.0. Retrieved June
+26, 2026; archived in the replication package. Available at:
+\url{https://github.com/fivethirtyeight/checking-our-work-data}.
+
+Franck, E., Verbeek, E., N\"{u}esch, S., 2011. Sentimental preferences and the
+organizational regime of betting markets. \textit{Southern Economic Journal}
+78, 502--518.
+
+Levitt, S.D., 2004. Why are gambling markets organised so differently from
+financial markets? \textit{Economic Journal} 114, 223--246.
+
+Paine, N., n.d. \textit{NBA-elo: Archive of NBA Elo data}. GitHub repository.
+Exact analysis file archived in the replication package, SHA-256
+\texttt{be12a0ffcf49820ec967bfc4e838d477728a345753e4ebcc8e1b455cc98d8bff}.
+Original retrieval date was not preserved. Available at:
+\url{https://github.com/Neil-Paine-1/NBA-elo}.
+
+Paul, R.J., Weinbach, A.P., 2005. Bettor misperceptions in the NBA: The
+overbetting of large favorites and the hot hand. \textit{Journal of Sports
+Economics} 6, 390--400.
+
+Walsh, C., Joshi, A., 2024. Machine learning for sports betting: Should model
+selection be based on accuracy or calibration? \textit{Machine Learning with
+Applications} 16, 100539. \url{https://doi.org/10.1016/j.mlwa.2024.100539}.
+
+\end{document}

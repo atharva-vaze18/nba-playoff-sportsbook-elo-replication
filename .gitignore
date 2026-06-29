@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+data/raw/*.csv
+data/external/westgate_sbr/nba_odds_2018.csv
+

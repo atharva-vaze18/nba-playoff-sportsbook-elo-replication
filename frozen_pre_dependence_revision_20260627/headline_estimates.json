@@ -1,0 +1,13 @@
+{
+  "archived_fte_all_playoff_pct": 13.127458505325803,
+  "binary_x_playoff_pct": 9.027619075139302,
+  "binary_x_playoff_with_success_index_pct": 4.496606150101552,
+  "canonical_all_playoff_SE_pct": 1.86615765306708,
+  "canonical_all_playoff_paine_elo_gap_pct": 8.646334454489512,
+  "franchise_fe_playoff_effect_pct": 7.460533126248541,
+  "frozen_on": "2026-06-27",
+  "future_qualification_within_3_years_pct": 4.074529283608209,
+  "purpose": "Pre-dependence-correction canonical results freeze",
+  "rolling_logit_all_playoff_pct": 4.331431643608829,
+  "success_index_x_playoff_pct": 2.874505437908944
+}

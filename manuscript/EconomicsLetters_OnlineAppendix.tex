@@ -1,0 +1,312 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage[hidelinks]{hyperref}
+\setstretch{1.06}
+\setlength{\parindent}{0.35in}
+\captionsetup[table]{position=top,skip=4pt,font=small,labelfont=bf}
+\renewcommand{\thesection}{A.\arabic{section}}
+\renewcommand{\thetable}{A\arabic{table}}
+\renewcommand{\thefigure}{A\arabic{figure}}
+
+\title{\bfseries\large Online Appendix\\[2pt]
+\normalsize Recent franchise success and sportsbook--model disagreement in NBA playoff betting markets}
+\author{Atharva Vaze}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent This appendix reports dependence checks, transition evidence, the
+exploratory recent-success comparison, extended benchmark results, and
+odds-source robustness. Scripts and machine-readable outputs are identified in
+the replication README.
+
+\section{Paired-game dependence and one-row design}
+
+The canonical data contain 36,104 team-perspective rows representing 18,052
+games. Every game has exactly two distinct team rows. The two no-vig sportsbook
+probabilities sum to one with maximum deviation (3.33e-16); Paine-Elo
+probabilities sum to one with maximum deviation (1.11e-15). Outcomes
+are exactly complementary, and paired sportsbook-minus-Elo gaps sum to zero
+within (1.21e-13) percentage points. Both playoff rows share the same
+series identifier. No incomplete, duplicate, or inconsistent game is excluded.
+
+For panel models, the preferred covariance clusters two ways by team-season and
+game. It equals the sum of the two one-way cluster covariance matrices minus the
+covariance clustered by their intersection. The existing restricted wild
+bootstrap supports one cluster dimension only; Table A1 therefore reports
+one-way wild results as sensitivities but makes no multiway wild-bootstrap
+claim.
+
+The one-row design selects the home team in 17,860 games and the alphabetically
+first franchise in 192 games with unknown home status. It then subtracts the
+opponent's dynasty status or success index from the oriented team's value.
+Orientation is fixed before estimation and does not depend on success, outcomes,
+odds, or forecast probabilities.
+
+\begin{table}[!htbp]
+\centering
+\caption{Dependence-robust panel and one-row-per-game estimates}
+\scriptsize
+\begin{tabular}{lrrrrr}
+\toprule
+\multicolumn{6}{l}{\emph{Panel A. Team-perspective models}}\\
+\midrule
+Coefficient & Est. & Team-season SE & Game SE & Two-way SE & Two-way p \\
+\midrule
+Binary × playoff & 9.03 & 2.01 & 0.83 & 2.02 & <.001 \\
+Dynasty effect in playoffs, franchise FE & 7.46 & 1.75 & 0.80 & 1.76 & <.001 \\
+Success index × playoff & 2.87 & 0.53 & 0.23 & 0.53 & <.001 \\
+Binary × playoff, controlling for index & 4.50 & 2.23 & 1.01 & 2.25 & .046 \\
+Future qualification within 3 years & 4.07 & 1.54 & 0.50 & 1.54 & .009 \\
+\midrule
+\multicolumn{6}{l}{\emph{Panel B. One observation per game}}\\
+\midrule
+Coefficient & Est. & HC1 SE & Season SE & 95\% CI, season & Season p \\
+\midrule
+Relative binary × playoff & 8.58 & 0.76 & 2.50 & [3.69, 13.47] & .004 \\
+Relative success × playoff & 2.75 & 0.20 & 0.44 & [1.88, 3.62] & <.001 \\
+Relative binary × playoff, controlling for success & 4.20 & 0.92 & 2.57 & [-0.84, 9.25] & .125 \\
+Relative success × playoff, controlling for binary & 2.02 & 0.23 & 0.24 & [1.54, 2.49] & <.001 \\
+\bottomrule
+\end{tabular}
+\caption*{\footnotesize Panel A has 36,104 rows and 444 team-season and 18,052
+game clusters, except the future-placebo sample (31,858 rows; 392 and 17,828
+clusters). Panel B has 18,052 games and 15 season clusters. HC1 is shown as the
+minimum heteroskedasticity-robust specification; season clustering is more
+conservative but has few clusters.}
+\end{table}
+
+Two-way clustering changes the principal standard errors by less than two
+percent relative to team-season clustering. Coefficients are identical because
+only the covariance estimator changes. The one-row estimates are directionally
+and economically consistent. Their regressors are oriented-team-minus-opponent
+contrasts, so they need not equal the team-row coefficients exactly. The
+combined binary term is less precise with only 15 season clusters, while its
+magnitude remains close to the team-row estimate.
+
+\section{Binary classification and transition timing}
+
+For season (S), a franchise satisfies the binary rule if it has at least two
+titles or three Finals appearances in the prior seven completed seasons and at
+least one title in the prior four. An independent mechanical reconstruction
+matches the analysis classification in every franchise-season. Automated tests
+cover the entry and exit boundaries for Cleveland, Golden State, the Lakers,
+Miami, and San Antonio. The separate classification-reconciliation memo
+preserves the history of an earlier comparator discrepancy; it is not part of
+the substantive design.
+
+Event time is defined relative to first qualification, with season -1 omitted.
+The model includes franchise and season fixed effects, forecast-probability
+bins, home status, and playoff status. Figure A1 shows the all-game event
+coefficients and the additional playoff coefficients.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{canonical_event_study.png}
+\caption{Within-franchise transition event study}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Playoff-interacted event-study coefficients}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Event time & Est. & SE & 95\% CI & Clustered p \\
+\midrule
+≤ -4 & 2.24 & 2.62 & [-2.89, 7.37] & .393 \\
+-3 & -0.24 & 2.66 & [-5.46, 4.98] & .928 \\
+-2 & 3.98 & 2.37 & [-0.65, 8.62] & .093 \\
+-1 & 0.00 & --- & omitted & --- \\
+0 & 9.82 & 3.19 & [3.57, 16.08] & .002 \\
++1 & 11.15 & 1.98 & [7.27, 15.03] & <.001 \\
++2 & 6.31 & 3.60 & [-0.76, 13.37] & .081 \\
+≥ +3 & 5.03 & 1.76 & [1.58, 8.49] & .005 \\
+\bottomrule
+\end{tabular}
+\caption*{\footnotesize Team-season-clustered inference. The three playoff
+leads are jointly insignificant (p = .325); the four post-qualification terms
+are jointly significant (p < .001). Leave-one-transition-franchise versions
+are retained in machine-readable output.}
+\end{table}
+
+The one-, two-, and three-season cumulative future-qualification estimates are
+2.97, 3.04, and 4.07 points. Their one-way team-season wild p-values are .175,
+.058, and .020; Holm-adjusted values are .175, .116, and .060. The three-year
+coefficient has two-way team-season/game SE 1.54 and p = .009. Taken together,
+these results do not establish a clean onset at formal qualification.
+
+\section{Exploratory continuous recent success}
+
+The recent-success index averages standardized prior-seven-season titles,
+prior-seven-season Finals, rolling three-season winning percentage,
+prior-season playoff depth, and consecutive playoff appearances. It was
+developed after transition and placebo evidence had been inspected. Equal
+weights were selected during the extension and fixed before estimating the
+index regressions. The index exercise is therefore exploratory.
+
+\begin{table}[!htbp]
+\centering
+\caption{Exploratory binary and continuous recent-success models}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Coefficient & Est. & Two-way SE & 95\% CI & Two-way p & CV MSE \\
+\midrule
+Binary × playoff & 9.03 & 2.02 & [5.06, 12.99] & <.001 & 93.91 \\
+Success index × playoff & 2.87 & 0.53 & [1.84, 3.91] & <.001 & 93.66 \\
+Binary × playoff, controlling for index & 4.50 & 2.25 & [0.08, 8.91] & .046 & 93.73 \\
+Index × playoff, controlling for binary & 2.12 & 0.54 & [1.05, 3.19] & <.001 & 93.73 \\
+\bottomrule
+\end{tabular}
+\caption*{\footnotesize Two-way team-season/game inference. CV MSE holds out
+each season and is reported for the binary-only, index-only, and combined model;
+the two combined-model rows share one MSE. The 0.25 MSE difference between the
+single-measure models is small.}
+\end{table}
+
+The index predicts the playoff gap and attenuates the binary interaction. The
+continuous model's held-out-season MSE is slightly lower than the binary
+model's, but the difference is not decisive. These results favor a gradual
+recent-success interpretation without establishing that it is the unique or
+structurally correct description.
+
+\section{Extended benchmark evidence}
+
+The FiveThirtyEight checking-our-work archive contains pre-event probabilities
+and is distributed under CC BY 4.0. The inspected file is preserved in the
+replication package with SHA-256
+\texttt{fb99d5a4870ae761684313b36433926f9f53b0e0d272b922c73aa287da20ab20};
+the repository commit observed at retrieval was
+\texttt{f6d5b2e1d6da2889345d381c41431f9a4ee208dd}. It matches every eligible
+2016--2022 team row.
+
+The rolling benchmark was specified before its outcome-gap regressions. It is
+an expanding-window unpenalized logistic model trained through the prior season
+using home status, prior-season performance, smoothed season-to-date
+performance, last-ten-game performance, and rest. It never uses sportsbook
+prices, dynasty status, the success index, or future outcomes.
+
+The exact overlap contains 17,070 team-perspective rows (8,535 games) in
+2016--2022, including 1,082 playoff rows (541 games and 99 series). All three
+forecasts match every eligible row. There are no duplicate prediction keys,
+outcome disagreements, out-of-range probabilities, or incomplete game pairs.
+Paired probabilities sum to one to numerical precision. Predictions are matched
+on date, franchise, and opponent; the same canonical home controls enter every
+equation. Source-side home labels are not used to orient a probability.
+
+\begin{table}[!htbp]
+\centering
+\caption{Full and common-sample benchmark estimates}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Sample & Benchmark & Years & Playoff N & Gap & SE & Wild p \\
+\midrule
+Full & Paine Elo & 2009--23 & 2,252 & 8.65 & 1.87 & .001 \\
+Common & Paine Elo & 2016--22 & 1,082 & 13.76 & 2.84 & .001 \\
+Full & 538 archive & 2016--22 & 1,082 & 13.13 & 2.89 & .001 \\
+Common & 538 archive & 2016--22 & 1,082 & 13.13 & 2.89 & .001 \\
+Full & Rolling logit & 2009--23 & 2,252 & 4.33 & 1.49 & .008 \\
+Common & Rolling logit & 2016--22 & 1,082 & 8.25 & 2.05 & .001 \\
+\bottomrule
+\end{tabular}
+\caption*{\footnotesize Gap is the adjusted all-playoff binary coefficient;
+inference clusters by series. The common rows are identical across all three
+benchmarks. The 538 full sample already equals the common period.}
+\end{table}
+
+The Paine and rolling coefficients rise by 5.11 and 3.92 points when restricted
+to 2016--2022. Because all period-valid rows match all models, the period-only
+and exact-common restrictions coincide. The original full-sample range therefore
+combines benchmark and calendar-period differences.
+
+\begin{table}[!htbp]
+\centering
+\caption{Common-sample benchmark coefficient differences}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Contrast & Difference & SE & 95\% CI & Clustered p & Wild p \\
+\midrule
+Paine minus 538 & 0.63 & 1.56 & [-2.42, 3.68] & .687 & .739 \\
+Paine minus rolling & 5.51 & 2.67 & [0.27, 10.74] & .042 & .049 \\
+538 minus rolling & 4.88 & 3.02 & [-1.04, 10.80] & .110 & .131 \\
+\bottomrule
+\end{tabular}
+\caption*{\footnotesize Two-equation stacked models preserve shared sportsbook
+probabilities, team rows, and series dependence. Wild p-values use a restricted
+series-cluster bootstrap-t with 999 repetitions and the same base seed.}
+\end{table}
+
+The Paine and 538 coefficients are nearly identical. Paine exceeds rolling at
+the five-percent threshold, but the 538--rolling difference is imprecise. The
+stable positive sign is therefore clearer than a general claim that all three
+coefficient magnitudes differ.
+
+On common samples, replacing Paine Elo with the player-informed field reduces
+the all-playoff coefficient from 14.46 to 9.90 points for CARMELO and from 12.15
+to 6.53 points for RAPTOR. These comparisons are provisional. The fields pair
+correctly across teams, but their exact historical model versions and pre-game
+availability inputs are not preserved, and they are not complete injury
+controls.
+
+\section{Odds-source audit}
+
+The baseline archive does not identify a stable bookmaker or timestamp over
+2009--2023. Columns labeled \texttt{Open} and \texttt{Close} in the annual SBR
+files are spread and total fields, not opening and closing moneylines. No valid
+opening-to-closing movement series or compatible public betting-share panel is
+available.
+
+Walsh and Joshi (2024) describe the inspected 2018--2019 SBR file as Westgate
+closing moneylines. Its SHA-256 is
+\texttt{00068bc29e0b35c38dc071c50ae9cdf041b476b8ff1878eb3d1cba9d356ae378}.
+Both sides pair exactly and the prices match the baseline archive.
+
+\begin{table}[!htbp]
+\centering
+\caption{Odds-source and fixed-book sensitivity}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Construction & Years & Playoff N & Est. & SE & Wild-bootstrap p & Mean overround \\
+\midrule
+Full paired archive & 2009--23 & 2,252 & 8.65 & 1.87 & .001 & .037 \\
+Westgate-attributed SBR file & 2018--19 & 164 & 13.64 & 3.04 & .036 & .042 \\
+\bottomrule
+\end{tabular}
+\caption*{\footnotesize Series-clustered all-playoff binary estimates. The
+Westgate-attributed sample has only 15 series and exactly matches the baseline
+prices for that season; it is a source-attribution check, not an independent
+odds replication.}
+\end{table}
+
+Paid historical-odds candidates were documented but not purchased. The source
+and acquisition memo states the access required for a genuine named-book,
+opening-to-closing, or public-betting analysis.
+
+\section{Forecast loss, scope, and transparency}
+
+In the full playoff sample, Paine Elo Brier score is .218 versus .207 for the
+sportsbook; log loss is .626 versus .600. The dynasty-by-Elo-underdog interaction
+is 1.22 points (SE 1.61, one-way wild p = .478), so the pattern is not
+statistically underdog-specific. These findings support structured disagreement
+and do not establish sportsbook error or a profitable strategy.
+
+The updated testing ledger marks the continuous-index exercise and detailed
+player-informed comparisons as exploratory. Null and adverse evidence remains
+visible, including the future placebo, the imprecise combined binary term in the
+season-clustered game-level design, coverage-sensitive benchmark magnitudes,
+provisional player fields, and unavailable movement data.
+
+\end{document}

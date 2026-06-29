@@ -1,0 +1,6 @@
+source,url,coverage,pregame,contemporaneous_or_reconstructed,home_effect,player_availability,game_level,license,usable,actual_file_inspected
+Preserved Neil Paine NBA Elo CSV,local preserved file; external commit undocumented,1947-2025,True,historical Elo file; exact external commit undocumented,included,not documented/included,True,not documented locally,True,True
+FiveThirtyEight nba_elo.csv link,https://projects.fivethirtyeight.com/nba-model/nba_elo.csv,described as 1946 onward,True,historical game forecasts,included,not documented,True,FiveThirtyEight data repo CC BY 4.0 unless noted,False,False
+FiveThirtyEight checking-our-work NBA games,https://github.com/fivethirtyeight/checking-our-work-data,2016-2022,True,published in real time before each event; not backtested,embedded in probability,model version/input details not identified in CSV,True,CC BY 4.0,True,True
+FiveThirtyEight historical RAPTOR,https://github.com/fivethirtyeight/nba-player-advanced-metrics,player seasons since 1977; richer since 2014,False,season-level retrospective player ratings,not applicable,player ratings but no game forecast/availability snapshot,False,repository documentation,False,False
+Prespecified rolling logistic benchmark,generated locally,2009-2023 evaluation,True,strict rolling reconstruction,included,not included,True,analysis code,True,True

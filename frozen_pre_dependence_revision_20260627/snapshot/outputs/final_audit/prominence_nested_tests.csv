@@ -1,0 +1,4 @@
+test,coefficients,restrictions,wald_chi2,F_stat,df_num,df_denom,p_value_F,N,clusters
+binary dynasty terms jointly zero after continuous index,dynasty;dynasty_x_playoff,2,5.047105244445348,2.523552622222674,2,443,0.08132633031612731,36104,444
+continuous index terms jointly zero after binary dynasty,recent_success_index;recent_success_index_x_playoff,2,23.06356542379986,11.53178271189993,2,443,1.3116679798629927e-05,36104,444
+binary dynasty terms jointly zero after index and prior-year success,dynasty;dynasty_x_playoff,2,5.316958811144526,2.658479405572263,2,443,0.07117225830249975,36104,444

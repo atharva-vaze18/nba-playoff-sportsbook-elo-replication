@@ -1,0 +1,921 @@
+{
+  "sample": {
+    "total_team_games": 36104,
+    "total_games": 18052,
+    "manual_team_games_excluded": 14,
+    "manual_games_excluded": 7,
+    "elo_underdogs": 18052,
+    "playoff_elo_underdogs": 1126,
+    "dynasty_playoff_elo_underdogs": 94,
+    "non_dynasty_playoff_elo_underdogs": 1032,
+    "playoff_observations": 2252,
+    "dynasty_playoff_observations": 213,
+    "non_dynasty_playoff_observations": 2039,
+    "playoff_clusters": 204,
+    "direct_home_playoff_observations": 264,
+    "direct_home_dynasty_playoff_observations": 22,
+    "mean_overround_pct": 3.789277287018074
+  },
+  "all_playoff_gaps": [
+    {
+      "sample": "automated_baseline",
+      "group": "Dynasty playoff games",
+      "N": 213,
+      "clusters": 38,
+      "gap_pct": 7.351747342935605,
+      "SE_pct": 1.4604967131187725,
+      "ci_low_pct": 4.48917378522281,
+      "ci_high_pct": 10.2143209006484,
+      "p_value_clustered": 4.810249537647388e-07,
+      "p_value_wild_cluster": 0.001
+    },
+    {
+      "sample": "automated_baseline",
+      "group": "Non-dynasty playoff games",
+      "N": 2039,
+      "clusters": 203,
+      "gap_pct": -0.7679853771678685,
+      "SE_pct": 0.19745676920280647,
+      "ci_low_pct": -1.1550006448053691,
+      "ci_high_pct": -0.3809701095303678,
+      "p_value_clustered": 0.00010049861749508249,
+      "p_value_wild_cluster": 0.001
+    },
+    {
+      "sample": "automated_baseline",
+      "group": "Dynasty minus non-dynasty playoff games",
+      "N": 2252,
+      "clusters": 204,
+      "gap_pct": 8.119732720103471,
+      "SE_pct": 1.6009829127108937,
+      "ci_low_pct": 4.981806211190119,
+      "ci_high_pct": 11.257659229016824,
+      "p_value_clustered": 3.9424177064281805e-07,
+      "p_value_wild_cluster": 0.001
+    }
+  ],
+  "underdog_group_gaps": [
+    {
+      "sample": "automated_baseline",
+      "group": "Dynasty playoff Elo underdogs",
+      "N": 94,
+      "clusters": 34,
+      "gap_pct": 8.337935831704879,
+      "SE_pct": 1.8877003240413526,
+      "ci_low_pct": 4.638043196583828,
+      "ci_high_pct": 12.03782846682593,
+      "p_value_clustered": 1.0008917964397e-05,
+      "p_value_wild_cluster": 0.001
+    },
+    {
+      "sample": "automated_baseline",
+      "group": "Non-dynasty playoff Elo underdogs",
+      "N": 1032,
+      "clusters": 202,
+      "gap_pct": -0.7833938700131807,
+      "SE_pct": 0.42028199584097536,
+      "ci_low_pct": -1.6071465818614925,
+      "ci_high_pct": 0.040358841835131005,
+      "p_value_clustered": 0.062325637288105015,
+      "p_value_wild_cluster": 0.062
+    },
+    {
+      "sample": "automated_baseline",
+      "group": "Dynasty minus non-dynasty",
+      "N": 1126,
+      "clusters": 204,
+      "gap_pct": 9.12132970171806,
+      "SE_pct": 2.017969007428585,
+      "ci_low_pct": 5.166110447158034,
+      "ci_high_pct": 13.076548956278089,
+      "p_value_clustered": 6.182374142619548e-06,
+      "p_value_wild_cluster": 0.001
+    }
+  ],
+  "adjusted": [
+    {
+      "model": "all_playoff_unadjusted",
+      "coefficient": "dynasty_int",
+      "estimate_pct": 8.119732720103471,
+      "SE_pct": 1.6009829127108937,
+      "ci_low_pct": 4.9818062111901185,
+      "ci_high_pct": 11.257659229016822,
+      "t_stat": 5.071717290445394,
+      "p_value_clustered": 3.9424177064281805e-07,
+      "p_value_wild_cluster": 0.001,
+      "wild_bootstrap_reps": 999,
+      "N": 2252,
+      "clusters": 204,
+      "controls": "none",
+      "cluster": "series_cluster"
+    },
+    {
+      "model": "all_playoff_adjusted_elo_quadratic",
+      "coefficient": "dynasty_int",
+      "estimate_pct": 8.646334454489518,
+      "SE_pct": 1.8661576530670805,
+      "ci_low_pct": 4.988665454478039,
+      "ci_high_pct": 12.304003454500995,
+      "t_stat": 4.633228302163556,
+      "p_value_clustered": 3.6000714395131545e-06,
+      "p_value_wild_cluster": 0.001,
+      "wild_bootstrap_reps": 999,
+      "N": 2252,
+      "clusters": 204,
+      "controls": "Elo probability, Elo probability squared, home status, unknown-home flag, playoff-round FE, season FE",
+      "cluster": "series_cluster"
+    },
+    {
+      "model": "all_playoff_adjusted_elo_bins",
+      "coefficient": "dynasty_int",
+      "estimate_pct": 8.681221932762764,
+      "SE_pct": 1.8422914893309879,
+      "ci_low_pct": 5.0703306136740265,
+      "ci_high_pct": 12.2921132518515,
+      "t_stat": 4.712186960118495,
+      "p_value_clustered": 2.4507237624818323e-06,
+      "p_value_wild_cluster": 0.001,
+      "wild_bootstrap_reps": 999,
+      "N": 2252,
+      "clusters": 204,
+      "controls": "Elo probability bins, home status, unknown-home flag, playoff-round FE, season FE",
+      "cluster": "series_cluster"
+    },
+    {
+      "model": "all_playoff_adjusted_without_home",
+      "coefficient": "dynasty_int",
+      "estimate_pct": 8.8987256733182,
+      "SE_pct": 1.8094748261649225,
+      "ci_low_pct": 5.3521550140349525,
+      "ci_high_pct": 12.445296332601448,
+      "t_stat": 4.917849944438595,
+      "p_value_clustered": 8.749994299922365e-07,
+      "p_value_wild_cluster": 0.001,
+      "wild_bootstrap_reps": 999,
+      "N": 2252,
+      "clusters": 204,
+      "controls": "Elo probability, Elo probability squared, playoff-round FE, season FE; no home-status control",
+      "cluster": "series_cluster"
+    },
+    {
+      "model": "all_playoff_direct_home_years",
+      "coefficient": "dynasty_int",
+      "estimate_pct": 12.122485466525324,
+      "SE_pct": 3.4194386015668274,
+      "ci_low_pct": 5.420385807454344,
+      "ci_high_pct": 18.824585125596304,
+      "t_stat": 3.54516833873568,
+      "p_value_clustered": 0.0003923624176520078,
+      "p_value_wild_cluster": 0.069,
+      "wild_bootstrap_reps": 999,
+      "N": 264,
+      "clusters": 23,
+      "controls": "2021-2023 rows with directly observed home status; Elo quadratic, home status, playoff-round FE, season FE",
+      "cluster": "series_cluster"
+    }
+  ],
+  "underdog_adjusted": [
+    {
+      "model": "unadjusted",
+      "coefficient": "dynasty_int",
+      "estimate_pct": 9.12132970171806,
+      "SE_pct": 2.017969007428585,
+      "ci_low_pct": 5.166110447158035,
+      "ci_high_pct": 13.076548956278089,
+      "t_stat": 4.520054405266113,
+      "p_value_clustered": 6.182374142619548e-06,
+      "p_value_wild_cluster": 0.001,
+      "wild_bootstrap_reps": 999,
+      "N": 1126,
+      "clusters": 204,
+      "controls": "none",
+      "cluster": "series_cluster"
+    },
+    {
+      "model": "adjusted_elo_quadratic",
+      "coefficient": "dynasty_int",
+      "estimate_pct": 9.087751635364537,
+      "SE_pct": 2.1643336982345565,
+      "ci_low_pct": 4.845657586824806,
+      "ci_high_pct": 13.329845683904267,
+      "t_stat": 4.198868059383542,
+      "p_value_clustered": 2.6825255808562e-05,
+      "p_value_wild_cluster": 0.001,
+      "wild_bootstrap_reps": 999,
+      "N": 1126,
+      "clusters": 204,
+      "controls": "Elo probability, Elo probability squared, inferred home status, playoff-round FE, season FE",
+      "cluster": "series_cluster"
+    },
+    {
+      "model": "adjusted_elo_bins",
+      "coefficient": "dynasty_int",
+      "estimate_pct": 8.934663412581125,
+      "SE_pct": 2.1897708101210283,
+      "ci_low_pct": 4.642712624743911,
+      "ci_high_pct": 13.226614200418341,
+      "t_stat": 4.0801819858432165,
+      "p_value_clustered": 4.500045585046724e-05,
+      "p_value_wild_cluster": 0.001,
+      "wild_bootstrap_reps": 999,
+      "N": 1126,
+      "clusters": 204,
+      "controls": "Elo probability bins, inferred home status, playoff-round FE, season FE",
+      "cluster": "series_cluster"
+    }
+  ],
+  "calibration_loss": [
+    {
+      "group": "Dynasty playoff games",
+      "N": 213,
+      "clusters": 38,
+      "actual_win_rate_pct": 58.68544600938967,
+      "mean_elo_prob_pct": 52.902980702706714,
+      "mean_market_prob_pct": 60.25472804564232,
+      "elo_forecast_error_pct": -5.782465306682968,
+      "market_forecast_error_pct": 1.569282036252635,
+      "elo_brier": 0.2150733234904686,
+      "market_brier": 0.19672008894893656,
+      "brier_diff_market_minus_elo": -0.018353234541532034,
+      "brier_diff_SE": 0.006426293874029066,
+      "brier_diff_ci_low": -0.030948770534629,
+      "brier_diff_ci_high": -0.005757698548435065,
+      "brier_diff_p_value_clustered": 0.004290699665895193,
+      "brier_diff_p_value_wild_cluster": 0.004,
+      "elo_log_loss": 0.6221560330159592,
+      "market_log_loss": 0.5827886048756528,
+      "log_loss_diff_market_minus_elo": -0.03936742814030637,
+      "log_loss_diff_SE": 0.01477514300473549,
+      "log_loss_diff_ci_low": -0.06832670842958793,
+      "log_loss_diff_ci_high": -0.010408147851024806,
+      "log_loss_diff_p_value_clustered": 0.007711745808719283,
+      "log_loss_diff_p_value_wild_cluster": 0.007
+    },
+    {
+      "group": "Non-dynasty playoff games",
+      "N": 2039,
+      "clusters": 203,
+      "actual_win_rate_pct": 49.092692496321725,
+      "mean_elo_prob_pct": 49.69674600800563,
+      "mean_market_prob_pct": 48.92876063083776,
+      "elo_forecast_error_pct": 0.6040535116839002,
+      "market_forecast_error_pct": -0.16393186548396818,
+      "elo_brier": 0.21880137133218203,
+      "market_brier": 0.2075412583932932,
+      "brier_diff_market_minus_elo": -0.01126011293888881,
+      "brier_diff_SE": 0.0025213038487516388,
+      "brier_diff_ci_low": -0.01620186848244202,
+      "brier_diff_ci_high": -0.006318357395335598,
+      "brier_diff_p_value_clustered": 7.970004686598423e-06,
+      "brier_diff_p_value_wild_cluster": 0.001,
+      "elo_log_loss": 0.6268947815199647,
+      "market_log_loss": 0.6023471375437665,
+      "log_loss_diff_market_minus_elo": -0.024547643976198203,
+      "log_loss_diff_SE": 0.005594206837587897,
+      "log_loss_diff_ci_low": -0.03551228937787048,
+      "log_loss_diff_ci_high": -0.013582998574525926,
+      "log_loss_diff_p_value_clustered": 1.1437292719554871e-05,
+      "log_loss_diff_p_value_wild_cluster": 0.001
+    },
+    {
+      "group": "All playoff games",
+      "N": 2252,
+      "clusters": 204,
+      "actual_win_rate_pct": 50.0,
+      "mean_elo_prob_pct": 50.0,
+      "mean_market_prob_pct": 50.0,
+      "elo_forecast_error_pct": 0.0,
+      "market_forecast_error_pct": 0.0,
+      "elo_brier": 0.21844876289955106,
+      "market_brier": 0.2065177641252435,
+      "brier_diff_market_minus_elo": -0.011930998774307549,
+      "brier_diff_SE": 0.002513503677573439,
+      "brier_diff_ci_low": -0.016857465982351487,
+      "brier_diff_ci_high": -0.0070045315662636085,
+      "brier_diff_p_value_clustered": 2.0670094808438417e-06,
+      "brier_diff_p_value_wild_cluster": 0.001,
+      "elo_log_loss": 0.6264465783976942,
+      "market_log_loss": 0.6004972408038427,
+      "log_loss_diff_market_minus_elo": -0.025949337593851415,
+      "log_loss_diff_SE": 0.0056057977056995075,
+      "log_loss_diff_ci_low": -0.03693670109702245,
+      "log_loss_diff_ci_high": -0.014961974090680381,
+      "log_loss_diff_p_value_clustered": 3.674041172085503e-06,
+      "log_loss_diff_p_value_wild_cluster": 0.001
+    }
+  ],
+  "underdog_calibration_loss": [
+    {
+      "group": "Dynasty playoff Elo underdogs",
+      "N": 94,
+      "clusters": 34,
+      "actual_win_rate_pct": 38.297872340425535,
+      "mean_elo_prob_pct": 36.18926952201903,
+      "mean_market_prob_pct": 44.527205353723915,
+      "elo_forecast_error_pct": -2.1086028184064998,
+      "market_forecast_error_pct": 6.229333013298379,
+      "elo_brier": 0.23927404276287226,
+      "market_brier": 0.22105052321941518,
+      "brier_diff_market_minus_elo": -0.018223519543457075,
+      "brier_diff_SE": 0.011250139329590606,
+      "brier_diff_ci_low": -0.04027379262945466,
+      "brier_diff_ci_high": 0.0038267535425405112,
+      "brier_diff_p_value_clustered": 0.10526485883158677,
+      "brier_diff_p_value_wild_cluster": 0.112,
+      "elo_log_loss": 0.6729584916750131,
+      "market_log_loss": 0.630629978817157,
+      "log_loss_diff_market_minus_elo": -0.0423285128578563,
+      "log_loss_diff_SE": 0.02466493290573214,
+      "log_loss_diff_ci_low": -0.09067178135309129,
+      "log_loss_diff_ci_high": 0.006014755637378695,
+      "log_loss_diff_p_value_clustered": 0.08613616273953055,
+      "log_loss_diff_p_value_wild_cluster": 0.1
+    },
+    {
+      "group": "Non-dynasty playoff Elo underdogs",
+      "N": 1032,
+      "clusters": 202,
+      "actual_win_rate_pct": 34.786821705426355,
+      "mean_elo_prob_pct": 34.43899948312978,
+      "mean_market_prob_pct": 33.6556056131166,
+      "elo_forecast_error_pct": -0.34782222229658094,
+      "market_forecast_error_pct": -1.1312160923097616,
+      "elo_brier": 0.2165518866329307,
+      "market_brier": 0.20519404382015421,
+      "brier_diff_market_minus_elo": -0.011357842812776488,
+      "brier_diff_SE": 0.002567223368553895,
+      "brier_diff_ci_low": -0.016389600615142122,
+      "brier_diff_ci_high": -0.006326085010410855,
+      "brier_diff_p_value_clustered": 9.681198278638696e-06,
+      "brier_diff_p_value_wild_cluster": 0.001,
+      "elo_log_loss": 0.6222100281573183,
+      "market_log_loss": 0.597752592186351,
+      "log_loss_diff_market_minus_elo": -0.02445743597096725,
+      "log_loss_diff_SE": 0.005787060548223482,
+      "log_loss_diff_ci_low": -0.03580007464548528,
+      "log_loss_diff_ci_high": -0.013114797296449225,
+      "log_loss_diff_p_value_clustered": 2.3764145966346772e-05,
+      "log_loss_diff_p_value_wild_cluster": 0.002
+    },
+    {
+      "group": "Combined playoff Elo underdogs",
+      "N": 1126,
+      "clusters": 204,
+      "actual_win_rate_pct": 35.07992895204263,
+      "mean_elo_prob_pct": 34.58511438868536,
+      "mean_market_prob_pct": 34.56318143515664,
+      "elo_forecast_error_pct": -0.49481456335726604,
+      "market_forecast_error_pct": -0.5167475168859911,
+      "elo_brier": 0.21844876289955106,
+      "market_brier": 0.20651776412524353,
+      "brier_diff_market_minus_elo": -0.011930998774307549,
+      "brier_diff_SE": 0.002513503677573439,
+      "brier_diff_ci_low": -0.016857465982351487,
+      "brier_diff_ci_high": -0.0070045315662636085,
+      "brier_diff_p_value_clustered": 2.0670094808438417e-06,
+      "brier_diff_p_value_wild_cluster": 0.001,
+      "elo_log_loss": 0.6264465783976941,
+      "market_log_loss": 0.6004972408038427,
+      "log_loss_diff_market_minus_elo": -0.025949337593851415,
+      "log_loss_diff_SE": 0.005605797705699508,
+      "log_loss_diff_ci_low": -0.03693670109702245,
+      "log_loss_diff_ci_high": -0.01496197409068038,
+      "log_loss_diff_p_value_clustered": 3.674041172085515e-06,
+      "log_loss_diff_p_value_wild_cluster": 0.001
+    }
+  ],
+  "cells": [
+    {
+      "group": "Dynasty Elo underdogs",
+      "N": 94,
+      "clusters": 34,
+      "gap_pct": 8.337935831704879,
+      "SE_pct": 1.8877003240413526,
+      "ci_low_pct": 4.638043196583828,
+      "ci_high_pct": 12.03782846682593
+    },
+    {
+      "group": "Non-dynasty Elo underdogs",
+      "N": 1032,
+      "clusters": 202,
+      "gap_pct": -0.7833938700131807,
+      "SE_pct": 0.42028199584097536,
+      "ci_low_pct": -1.6071465818614925,
+      "ci_high_pct": 0.040358841835131005
+    },
+    {
+      "group": "Dynasty Elo favorites",
+      "N": 119,
+      "clusters": 37,
+      "gap_pct": 6.572741309790126,
+      "SE_pct": 1.443803963987429,
+      "ci_low_pct": 3.7428855403747643,
+      "ci_high_pct": 9.402597079205487
+    },
+    {
+      "group": "Non-dynasty Elo favorites",
+      "N": 1007,
+      "clusters": 199,
+      "gap_pct": -0.7521943497434767,
+      "SE_pct": 0.4302010879062372,
+      "ci_low_pct": -1.5953884820397015,
+      "ci_high_pct": 0.09099978255274824
+    }
+  ],
+  "underdog_interaction": [
+    {
+      "model": "playoff_dynasty_by_elo_underdog",
+      "coefficient": "dynasty_int",
+      "estimate_pct": 8.109362491929026,
+      "SE_pct": 1.85533413164919,
+      "ci_low_pct": 4.472907593896613,
+      "ci_high_pct": 11.745817389961438,
+      "t_stat": 4.370836688440958,
+      "p_value_clustered": 1.2377134257508909e-05,
+      "p_value_wild_cluster": 0.001,
+      "wild_bootstrap_reps": 999,
+      "N": 2252,
+      "clusters": 204,
+      "controls": "Dynasty, Elo-underdog, dynasty x Elo-underdog, Elo probability quadratic, home status, playoff-round FE, season FE",
+      "cluster": "series_cluster"
+    },
+    {
+      "model": "playoff_dynasty_by_elo_underdog",
+      "coefficient": "underdog_int",
+      "estimate_pct": -1.930641498826624,
+      "SE_pct": 1.5192787285269376,
+      "ci_low_pct": -4.908427806739421,
+      "ci_high_pct": 1.0471448090861732,
+      "t_stat": -1.270761883633121,
+      "p_value_clustered": 0.2038133726304116,
+      "p_value_wild_cluster": 0.217,
+      "wild_bootstrap_reps": 999,
+      "N": 2252,
+      "clusters": 204,
+      "controls": "Dynasty, Elo-underdog, dynasty x Elo-underdog, Elo probability quadratic, home status, playoff-round FE, season FE",
+      "cluster": "series_cluster"
+    },
+    {
+      "model": "playoff_dynasty_by_elo_underdog",
+      "coefficient": "dynasty_x_underdog",
+      "estimate_pct": 1.220049819851337,
+      "SE_pct": 1.6060961189368415,
+      "ci_low_pct": -1.9278985732648726,
+      "ci_high_pct": 4.367998212967547,
+      "t_stat": 0.7596368644853904,
+      "p_value_clustered": 0.44747167719569214,
+      "p_value_wild_cluster": 0.478,
+      "wild_bootstrap_reps": 999,
+      "N": 2252,
+      "clusters": 204,
+      "controls": "Dynasty, Elo-underdog, dynasty x Elo-underdog, Elo probability quadratic, home status, playoff-round FE, season FE",
+      "cluster": "series_cluster"
+    }
+  ],
+  "playoff_specificity": [
+    {
+      "model": "all_games_dynasty_by_playoff",
+      "coefficient": "dynasty_int",
+      "estimate_pct": -0.7998248748938853,
+      "SE_pct": 1.0545793126520717,
+      "ci_low_pct": -2.8668003276919456,
+      "ci_high_pct": 1.2671505779041752,
+      "t_stat": -0.7584302719560029,
+      "p_value_clustered": 0.44819344119690263,
+      "p_value_wild_cluster": NaN,
+      "wild_bootstrap_reps": 0,
+      "N": 36104,
+      "clusters": 444,
+      "controls": "Dynasty, playoff, dynasty x playoff, Elo probability quadratic, inferred home status, season FE",
+      "cluster": "team_season"
+    },
+    {
+      "model": "all_games_dynasty_by_playoff",
+      "coefficient": "playoff_int",
+      "estimate_pct": -0.6861437337118769,
+      "SE_pct": 0.4927235379186579,
+      "ci_low_pct": -1.651881868032446,
+      "ci_high_pct": 0.2795944006086926,
+      "t_stat": -1.3925531883665563,
+      "p_value_clustered": 0.1637549470554691,
+      "p_value_wild_cluster": NaN,
+      "wild_bootstrap_reps": 0,
+      "N": 36104,
+      "clusters": 444,
+      "controls": "Dynasty, playoff, dynasty x playoff, Elo probability quadratic, inferred home status, season FE",
+      "cluster": "team_season"
+    },
+    {
+      "model": "all_games_dynasty_by_playoff",
+      "coefficient": "dynasty_x_playoff",
+      "estimate_pct": 9.0276190751393,
+      "SE_pct": 2.007494896857317,
+      "ci_low_pct": 5.092929077298959,
+      "ci_high_pct": 12.962309072979645,
+      "t_stat": 4.496957421546531,
+      "p_value_clustered": 6.893278566821662e-06,
+      "p_value_wild_cluster": 0.0025,
+      "wild_bootstrap_reps": 399,
+      "N": 36104,
+      "clusters": 444,
+      "controls": "Dynasty, playoff, dynasty x playoff, Elo probability quadratic, inferred home status, season FE",
+      "cluster": "team_season"
+    }
+  ],
+  "playoff_specificity_twoway": [
+    {
+      "model": "all_games_dynasty_by_playoff_two_way_team_season",
+      "coefficient": "dynasty_x_playoff",
+      "estimate_pct": 9.0276190751393,
+      "SE_pct": 2.4918637916376007,
+      "ci_low_pct": 4.143566043529604,
+      "ci_high_pct": 13.911672106748998,
+      "t_stat": 3.62283809630162,
+      "p_value_clustered": 0.0002913882209753,
+      "N": 36104,
+      "clusters": "team_and_season",
+      "controls": "Dynasty, playoff, dynasty x playoff, Elo probability quadratic, home status, season FE",
+      "cluster": "two_way_team_season"
+    }
+  ],
+  "permutations": [
+    {
+      "test": "unrestricted_team_season",
+      "unit": "team_season",
+      "stratification_variables": "",
+      "eligible_units": 214,
+      "total_units": 214,
+      "permutable_strata": 1,
+      "observed_stat_pct": 9.12132970171806,
+      "permutation_mean_pct": -0.042174787022754553,
+      "permutation_sd_pct": 2.294370814060058,
+      "p_value_randomization": 9.999000099990002e-05,
+      "seed": 20260626,
+      "permutations": 10000
+    },
+    {
+      "test": "restricted_season_period",
+      "unit": "team_season",
+      "stratification_variables": "season_period",
+      "eligible_units": 214,
+      "total_units": 214,
+      "permutable_strata": 3,
+      "observed_stat_pct": 9.12132970171806,
+      "permutation_mean_pct": -0.14965103831287407,
+      "permutation_sd_pct": 2.1744430195214535,
+      "p_value_randomization": 9.999000099990002e-05,
+      "seed": 20260626,
+      "permutations": 10000
+    },
+    {
+      "test": "restricted_period_elo",
+      "unit": "team_season",
+      "stratification_variables": "season_period,elo_bin",
+      "eligible_units": 151,
+      "total_units": 214,
+      "permutable_strata": 6,
+      "observed_stat_pct": 9.12132970171806,
+      "permutation_mean_pct": 0.15074649591104938,
+      "permutation_sd_pct": 2.3283655593252135,
+      "p_value_randomization": 9.999000099990002e-05,
+      "seed": 20260626,
+      "permutations": 10000
+    },
+    {
+      "test": "restricted_period_market_favorite",
+      "unit": "team_season",
+      "stratification_variables": "season_period,market_favorite_bin",
+      "eligible_units": 180,
+      "total_units": 214,
+      "permutable_strata": 6,
+      "observed_stat_pct": 9.12132970171806,
+      "permutation_mean_pct": 3.755723741002041,
+      "permutation_sd_pct": 2.0407917905095925,
+      "p_value_randomization": 0.0017998200179982,
+      "seed": 20260626,
+      "permutations": 10000
+    },
+    {
+      "test": "restricted_elo_market_favorite",
+      "unit": "team_season",
+      "stratification_variables": "elo_bin,market_favorite_bin",
+      "eligible_units": 202,
+      "total_units": 214,
+      "permutable_strata": 7,
+      "observed_stat_pct": 9.12132970171806,
+      "permutation_mean_pct": 4.067980178057031,
+      "permutation_sd_pct": 1.827327005072163,
+      "p_value_randomization": 0.000999900009999,
+      "seed": 20260626,
+      "permutations": 10000
+    }
+  ],
+  "manual_audit": [
+    {
+      "sample": "all_playoff",
+      "specification": "automated_baseline_excludes_manual_gsw_2023",
+      "dynasty_N": 213,
+      "comparison_N": 2039,
+      "difference_pct": 8.119732720103471,
+      "SE_pct": 1.6009829127108937,
+      "p_value_wild_cluster": NaN
+    },
+    {
+      "sample": "all_playoff",
+      "specification": "robustness_includes_manual_gsw_2023",
+      "dynasty_N": 220,
+      "comparison_N": 2046,
+      "difference_pct": 8.16183349619839,
+      "SE_pct": 1.555442038284222,
+      "p_value_wild_cluster": NaN
+    },
+    {
+      "sample": "all_playoff",
+      "specification": "manual_inclusion_minus_automated_baseline",
+      "dynasty_N": 7,
+      "comparison_N": 7,
+      "difference_pct": 0.04210077609491947,
+      "SE_pct": NaN,
+      "p_value_wild_cluster": NaN
+    },
+    {
+      "sample": "playoff_elo_underdogs",
+      "specification": "automated_baseline_excludes_manual_gsw_2023",
+      "dynasty_N": 94,
+      "comparison_N": 1032,
+      "difference_pct": 9.12132970171806,
+      "SE_pct": 2.017969007428585,
+      "p_value_wild_cluster": NaN
+    },
+    {
+      "sample": "playoff_elo_underdogs",
+      "specification": "robustness_includes_manual_gsw_2023",
+      "dynasty_N": 101,
+      "comparison_N": 1032,
+      "difference_pct": 9.091480296824821,
+      "SE_pct": 1.8936133122633103,
+      "p_value_wild_cluster": NaN
+    },
+    {
+      "sample": "playoff_elo_underdogs",
+      "specification": "manual_inclusion_minus_automated_baseline",
+      "dynasty_N": 7,
+      "comparison_N": 0,
+      "difference_pct": -0.029849404893239395,
+      "SE_pct": NaN,
+      "p_value_wild_cluster": NaN
+    }
+  ],
+  "diagnostics": [
+    {
+      "specification": "automated_baseline_no_vig",
+      "estimate_pct": 9.12132970171806,
+      "SE_pct": 2.017969007428585,
+      "N": 1126,
+      "clusters": 204,
+      "material_reduction_or_reversal": false
+    },
+    {
+      "specification": "exclude_market_favorites_within_elo_underdogs",
+      "estimate_pct": 7.006287921124775,
+      "SE_pct": 1.8576445768770413,
+      "N": 968,
+      "clusters": 203,
+      "material_reduction_or_reversal": false
+    },
+    {
+      "specification": "elo_and_market_agree_on_underdog_status",
+      "estimate_pct": 7.006287921124775,
+      "SE_pct": 1.8576445768770413,
+      "N": 968,
+      "clusters": 203,
+      "material_reduction_or_reversal": false
+    },
+    {
+      "specification": "early_period_2008_2015",
+      "estimate_pct": 5.691223957166293,
+      "SE_pct": 2.5464679443746387,
+      "N": 585,
+      "clusters": 105,
+      "material_reduction_or_reversal": false
+    },
+    {
+      "specification": "late_period_2016_2023",
+      "estimate_pct": 12.589705063418544,
+      "SE_pct": 2.9617496456621293,
+      "N": 541,
+      "clusters": 99,
+      "material_reduction_or_reversal": false
+    },
+    {
+      "specification": "raw_probabilities",
+      "estimate_pct": 9.583204923386951,
+      "SE_pct": 2.0982736322946844,
+      "N": 1126,
+      "clusters": 204,
+      "material_reduction_or_reversal": false
+    },
+    {
+      "specification": "no_vig_probabilities",
+      "estimate_pct": 9.12132970171806,
+      "SE_pct": 2.017969007428585,
+      "N": 1126,
+      "clusters": 204,
+      "material_reduction_or_reversal": false
+    },
+    {
+      "specification": "playoff_round_conference_finals",
+      "estimate_pct": 20.74044646136743,
+      "SE_pct": 6.444792817493802,
+      "N": 57,
+      "clusters": 10,
+      "material_reduction_or_reversal": false
+    },
+    {
+      "specification": "playoff_round_conference_semifinals",
+      "estimate_pct": 11.41254923706747,
+      "SE_pct": 5.935854556031928,
+      "N": 107,
+      "clusters": 20,
+      "material_reduction_or_reversal": false
+    },
+    {
+      "specification": "playoff_round_finals",
+      "estimate_pct": 3.380636610382453,
+      "SE_pct": 8.798435857410567,
+      "N": 28,
+      "clusters": 5,
+      "material_reduction_or_reversal": true
+    },
+    {
+      "specification": "playoff_round_first_round",
+      "estimate_pct": 18.673144102046685,
+      "SE_pct": 4.793340573400525,
+      "N": 216,
+      "clusters": 40,
+      "material_reduction_or_reversal": false
+    },
+    {
+      "specification": "playoff_round_play_in",
+      "estimate_pct": NaN,
+      "SE_pct": NaN,
+      "N": 1,
+      "clusters": 1,
+      "material_reduction_or_reversal": false
+    },
+    {
+      "specification": "playoff_round_playoffs_unspecified",
+      "estimate_pct": 6.376349877031329,
+      "SE_pct": 2.3511243461397817,
+      "N": 717,
+      "clusters": 128,
+      "material_reduction_or_reversal": false
+    }
+  ],
+  "alternative_definitions": [
+    {
+      "definition": "baseline_manual",
+      "treated_obs": 94,
+      "comparison_obs": 1032,
+      "treated_bias_pct": 8.33793583170488,
+      "comparison_bias_pct": -0.7833938700131807,
+      "difference_pct": 9.12132970171806,
+      "SE_pct": 2.017969007428585,
+      "t_stat": 4.520054405266113,
+      "p_value_wild_cluster": 0.001
+    },
+    {
+      "definition": "history_baseline_7yr",
+      "treated_obs": 102,
+      "comparison_obs": 1024,
+      "treated_bias_pct": 7.652404332827463,
+      "comparison_bias_pct": -0.7863688941618603,
+      "difference_pct": 8.43877322698933,
+      "SE_pct": 1.9392336223968725,
+      "t_stat": 4.351602163621263,
+      "p_value_wild_cluster": 0.001
+    },
+    {
+      "definition": "strict_3yr_2titles",
+      "treated_obs": 37,
+      "comparison_obs": 1089,
+      "treated_bias_pct": 13.81728312814313,
+      "comparison_bias_pct": -0.49213588743309444,
+      "difference_pct": 14.30941901557622,
+      "SE_pct": 2.712988155719266,
+      "t_stat": 5.274412638112868,
+      "p_value_wild_cluster": 0.001
+    },
+    {
+      "definition": "loose_5yr_1title_or_2finals",
+      "treated_obs": 218,
+      "comparison_obs": 908,
+      "treated_bias_pct": 3.872907561549152,
+      "comparison_bias_pct": -0.9570378349020476,
+      "difference_pct": 4.829945396451202,
+      "SE_pct": 1.3881145533081292,
+      "t_stat": 3.479500582239819,
+      "p_value_wild_cluster": 0.001
+    },
+    {
+      "definition": "four_year_window",
+      "treated_obs": 62,
+      "comparison_obs": 1064,
+      "treated_bias_pct": 8.69271301137714,
+      "comparison_bias_pct": -0.5297412710326377,
+      "difference_pct": 9.222454282409776,
+      "SE_pct": 2.6832859899362194,
+      "t_stat": 3.437000124846547,
+      "p_value_wild_cluster": 0.005
+    },
+    {
+      "definition": "defending_champion",
+      "treated_obs": 77,
+      "comparison_obs": 1049,
+      "treated_bias_pct": 10.609115170799232,
+      "comparison_bias_pct": -0.8022863430170492,
+      "difference_pct": 11.41140151381628,
+      "SE_pct": 1.8206034007271883,
+      "t_stat": 6.267922771790012,
+      "p_value_wild_cluster": 0.001
+    },
+    {
+      "definition": "prior_year_finalist",
+      "treated_obs": 134,
+      "comparison_obs": 992,
+      "treated_bias_pct": 8.478005980756933,
+      "comparison_bias_pct": -1.1701101886036014,
+      "difference_pct": 9.648116169360534,
+      "SE_pct": 1.6475772145202339,
+      "t_stat": 5.855941733310518,
+      "p_value_wild_cluster": 0.001
+    }
+  ],
+  "home_validation": [
+    {
+      "metric": "direct_home_team_game_rows",
+      "value": 5450.0,
+      "detail": "2021-2023 retained SBR expansion team-game rows with direct away/home status"
+    },
+    {
+      "metric": "eligible_non_neutral_rows",
+      "value": 5448.0,
+      "detail": "Rows where the Elo home-advantage inference algorithm returns True/False"
+    },
+    {
+      "metric": "neutral_or_unclassified_rows",
+      "value": 2.0,
+      "detail": "Rows marked neutral by Elo or otherwise missing inference inputs"
+    },
+    {
+      "metric": "classification_accuracy",
+      "value": 1.0,
+      "detail": "Share of eligible rows where inferred home equals observed home"
+    },
+    {
+      "metric": "sensitivity_actual_home",
+      "value": 1.0,
+      "detail": "Share of observed home-team rows classified as home"
+    },
+    {
+      "metric": "specificity_actual_away",
+      "value": 1.0,
+      "detail": "Share of observed away-team rows classified as away"
+    },
+    {
+      "metric": "misclassified_rows",
+      "value": 0.0,
+      "detail": "Eligible rows where inferred home differs from observed home"
+    },
+    {
+      "metric": "misclassified_share",
+      "value": 0.0,
+      "detail": "Misclassified eligible rows divided by eligible rows"
+    },
+    {
+      "metric": "accuracy_season_2021",
+      "value": 1.0,
+      "detail": "Eligible rows=2000; misclassified=0"
+    },
+    {
+      "metric": "accuracy_season_2022",
+      "value": 1.0,
+      "detail": "Eligible rows=2296; misclassified=0"
+    },
+    {
+      "metric": "accuracy_season_2023",
+      "value": 1.0,
+      "detail": "Eligible rows=1152; misclassified=0"
+    },
+    {
+      "metric": "accuracy_regular_season",
+      "value": 1.0,
+      "detail": "Eligible rows=5184; misclassified=0"
+    },
+    {
+      "metric": "accuracy_playoff",
+      "value": 1.0,
+      "detail": "Eligible rows=264; misclassified=0"
+    }
+  ]
+}

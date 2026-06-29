@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use these materials, please cite the associated article."
+title: "NBA playoff sportsbook-Elo replication materials"
+type: software
+authors:
+  - family-names: Vaze
+    given-names: Atharva
+    orcid: "https://orcid.org/0009-0000-3465-7578"
+version: "1.0.0"
+date-released: "2026-06-28"
+repository-code: "https://github.com/atharva-vaze18/nba-playoff-sportsbook-elo-replication"
+

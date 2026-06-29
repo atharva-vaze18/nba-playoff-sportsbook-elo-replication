@@ -1,0 +1,4 @@
+model,coefficient,estimate_pct,SE_pct,ci_low_pct,ci_high_pct,t_stat,p_value_clustered,p_value_wild_cluster,wild_bootstrap_reps,N,clusters,controls,cluster
+unadjusted,dynasty_int,9.12132970171806,2.017969007428585,5.166110447158035,13.076548956278089,4.520054405266113,6.182374142619548e-06,0.001,999,1126,204,none,series_cluster
+adjusted_elo_quadratic,dynasty_int,9.087751635364537,2.1643336982345565,4.845657586824806,13.329845683904267,4.198868059383542,2.6825255808562e-05,0.001,999,1126,204,"Elo probability, Elo probability squared, inferred home status, playoff-round FE, season FE",series_cluster
+adjusted_elo_bins,dynasty_int,8.934663412581125,2.1897708101210283,4.642712624743911,13.226614200418341,4.0801819858432165,4.500045585046724e-05,0.001,999,1126,204,"Elo probability bins, inferred home status, playoff-round FE, season FE",series_cluster

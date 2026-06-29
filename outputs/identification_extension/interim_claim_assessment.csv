@@ -1,0 +1,5 @@
+status,claim,evidence,manuscript_action_now
+strengthened,The sportsbook-Elo gap is concentrated in dynasty playoff observations and is not solely a permanent cross-franchise difference.,Mechanical-rule Model C playoff total = 8.59 points; wild p = .015.,none; manuscript revision deferred
+weakened,The gap begins when a franchise formally attains dynasty status.,Three-season future-dynasty placebo = 4.30 points; Holm-adjusted wild p = .018; event-study pre-test p < .001.,flag for explicit qualification in eventual revision
+unchanged,"The evidence does not establish sportsbook error, a causal reputation effect, bettor sentiment, or a profitable strategy.",Phase-1 extensions do not identify these mechanisms.,retain current limitation
+not_supported,The mechanical threshold itself uniquely explains the gap.,Adverse pre-period and future-dynasty tests.,do not add this claim

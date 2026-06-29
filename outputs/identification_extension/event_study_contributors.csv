@@ -1,0 +1,17 @@
+definition,event_category,event_label,franchises,franchise_count,team_game_observations,playoff_observations
+mechanical_primary,event_le_m4,<=-4,CLE;GSW;MIA,3,1170,56
+mechanical_primary,event_m3,-3,CLE;GSW;MIA,3,306,62
+mechanical_primary,event_m2,-2,CLE;GSW;LAL;MIA,4,402,90
+mechanical_primary,omitted_m1,-1 (omitted),CLE;GSW;LAL;MIA,4,406,78
+mechanical_primary,event_0,0,CLE;GSW;LAL;MIA,4,399,73
+mechanical_primary,event_p1,+1,CLE;GSW;LAL;MIA;SAS,5,433,39
+mechanical_primary,event_p2,+2,CLE;GSW;LAL;MIA;SAS,5,404,28
+mechanical_primary,event_ge_p3,>=+3,CLE;GSW;LAL;MIA;SAS,5,2801,199
+published_map_sensitivity,event_le_m4,<=-4,CLE;GSW;MIA,3,1083,51
+published_map_sensitivity,event_m3,-3,CLE;GSW;MIA,3,292,46
+published_map_sensitivity,event_m2,-2,CLE;GSW;MIA,3,310,66
+published_map_sensitivity,omitted_m1,-1 (omitted),CLE;GSW;LAL;MIA,4,390,78
+published_map_sensitivity,event_0,0,CLE;GSW;LAL;MIA,4,416,88
+published_map_sensitivity,event_p1,+1,CLE;GSW;LAL;MIA;SAS,5,465,57
+published_map_sensitivity,event_p2,+2,CLE;GSW;LAL;MIA;SAS,5,382,22
+published_map_sensitivity,event_ge_p3,>=+3,CLE;GSW;LAL;MIA;SAS,5,2983,217

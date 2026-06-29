@@ -1,0 +1,5 @@
+file_or_source,years,moneyline_field,opening_or_closing,bookmaker,both_sides_paired,timestamp,consensus_or_single_book,usable_for_open_close
+brodkey_odds.csv,2009-2020,ML,closing,not identified consistently,True,False,source archive methodology not documented,False
+nba_sbr_new_seasons.csv,2021-2023 partial,"ml_away, ml_home",closing,not identified,True,False,not documented,False
+gsw_2023_playoffs.csv,2023,"gsw_ml, opponent_ml",closing/manual pair,not identified,True,False,not documented,False
+nba_odds_2018.csv,2018-19,ML,closing,Westgate (published secondary documentation),True,False,single book for this season,False

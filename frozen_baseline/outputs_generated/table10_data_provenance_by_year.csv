@@ -1,0 +1,17 @@
+season_end,source,raw_games,retained_games,excluded_games,mean_overround_pct,exclusion_reasons
+2009,brodkey_odds.csv,1313,1313,0,3.678697111568579,Rows retained when paired moneylines and pre-game Elo are complete; exclusions are incomplete/unpaired source rows.
+2010,brodkey_odds.csv,1311,1311,0,3.703292642278052,Rows retained when paired moneylines and pre-game Elo are complete; exclusions are incomplete/unpaired source rows.
+2011,brodkey_odds.csv,1306,1306,0,3.737138520495858,Rows retained when paired moneylines and pre-game Elo are complete; exclusions are incomplete/unpaired source rows.
+2012,brodkey_odds.csv,1074,1074,0,3.668467302815896,Rows retained when paired moneylines and pre-game Elo are complete; exclusions are incomplete/unpaired source rows.
+2013,brodkey_odds.csv,1312,1312,0,3.7552222354935,Rows retained when paired moneylines and pre-game Elo are complete; exclusions are incomplete/unpaired source rows.
+2014,brodkey_odds.csv,1317,1317,0,3.8662881373036466,Rows retained when paired moneylines and pre-game Elo are complete; exclusions are incomplete/unpaired source rows.
+2015,brodkey_odds.csv,1311,1311,0,3.708811466659028,Rows retained when paired moneylines and pre-game Elo are complete; exclusions are incomplete/unpaired source rows.
+2016,brodkey_odds.csv,1316,1316,0,3.647106764171014,Rows retained when paired moneylines and pre-game Elo are complete; exclusions are incomplete/unpaired source rows.
+2017,brodkey_odds.csv,1305,1305,0,3.678159052551603,Rows retained when paired moneylines and pre-game Elo are complete; exclusions are incomplete/unpaired source rows.
+2018,brodkey_odds.csv,1312,1312,0,4.201313841316775,Rows retained when paired moneylines and pre-game Elo are complete; exclusions are incomplete/unpaired source rows.
+2019,brodkey_odds.csv,1312,1312,0,4.194852016705196,Rows retained when paired moneylines and pre-game Elo are complete; exclusions are incomplete/unpaired source rows.
+2020,brodkey_odds.csv,1143,1143,0,4.1170167866014875,Rows retained when paired moneylines and pre-game Elo are complete; exclusions are incomplete/unpaired source rows.
+2021,nba_sbr_new_seasons.csv,1171,1000,171,3.5598946177788813,"Rows retained when matched deterministically to Elo by date, teams, and scores and not already covered by 2008-2020 source."
+2022,nba_sbr_new_seasons.csv,1323,1148,175,3.5858180363023227,"Rows retained when matched deterministically to Elo by date, teams, and scores and not already covered by 2008-2020 source."
+2023,gsw_2023_playoffs.csv,7,0,7,,Excluded from automated baseline because observations are manually paired treated GSW games; included as robustness.
+2023,nba_sbr_new_seasons.csv,664,577,87,3.533423688255362,"Rows retained when matched deterministically to Elo by date, teams, and scores and not already covered by 2008-2020 source."

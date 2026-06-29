@@ -1,0 +1,14 @@
+claim,script,output,manuscript_location
+Canonical rule is (A OR B) AND C and equals the published map,08_reconcile_classification.py,classification_maps_side_by_side.csv; classification_reconciliation_memo.md,Main data section; Appendix A.1
+Headline all-playoff estimate is 8.65 pp,10_full_map_rerun.py,classification_sensitivity_models.csv,Main Table 1
+Within-franchise playoff total is 7.46 pp,10_full_map_rerun.py,classification_sensitivity_models.csv,Main Table 1
+Playoff event-study pre-test p = .325,11_canonical_event_placebo.py,canonical_event_study_joint_tests.csv,Main timing paragraph; Appendix
+Three-year future placebo is 4.07 pp; Holm wild p = .060,11_canonical_event_placebo.py,canonical_future_dynasty_placebos.csv,Main Table 1
+Prominence x playoff is 2.87 pp per SD,12_prominence_models.py,prominence_model_coefficients.csv,Main Table 1; Appendix
+Binary x playoff falls to 4.50 pp after prominence,12_prominence_models.py,prominence_model_coefficients.csv; prominence_nested_tests.csv,Main interpretation; Appendix
+Alternative benchmark estimates range from 4.33 to 13.13 pp,13_benchmark_analysis.py,benchmark_consistency_table.csv,Main Table 2
+Player-informed forecasts attenuate the same-sample gap,15_player_adjusted_benchmarks.py,player_adjusted_benchmark_models.csv,Main Table 2; Appendix
+Westgate-attributed 2018-19 estimate is 13.64 pp,14_odds_audit_replication.py,westgate_2018_19_replication_models.csv,Main Table 2; Appendix
+Opening movement and public betting share are unavailable,14_odds_audit_replication.py,odds_source_and_acquisition_memo.md,Main limitations; Appendix
+Sportsbook forecast loss is below Paine Elo,reproduce_economics_letters.py,outputs/generated/table3_calibration_forecast_loss.csv,Main Table 2
+Underdog interaction is not significant,reproduce_economics_letters.py,frozen_baseline/baseline_numbers.json,Main limitations

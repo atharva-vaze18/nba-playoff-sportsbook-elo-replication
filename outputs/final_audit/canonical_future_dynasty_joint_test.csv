@@ -1,0 +1,2 @@
+test,coefficients,restrictions,wald_chi2,F_stat,df_num,df_denom,p_value_F,N,clusters
+exact future-dynasty leads jointly zero,future_exact_lead_3;future_exact_lead_2;future_exact_lead_1,3,8.499327782948644,2.8331092609828814,3,391,0.03810143522083733,31858,392
